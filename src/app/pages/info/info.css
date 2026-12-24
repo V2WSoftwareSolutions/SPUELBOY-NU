@@ -197,7 +197,11 @@
 .badges {
   display: grid;
   gap: 1rem;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (min-width: 1024px) {
+  .badges { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 
 .badge {
@@ -221,4 +225,9 @@
 .badge__small {
   font-size: 0.8125rem;
   color: #aab3bb;
+}
+
+
+@media (max-width: 1023px) {
+  .badge { aspect-ratio: auto; padding: 1.5rem 1rem; }
 }

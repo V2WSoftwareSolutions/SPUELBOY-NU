@@ -6,9 +6,14 @@
   margin-bottom: clamp(2rem, 4vw, 3rem);
 }
 
-@media (min-width: 760px) { .quick { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 640px) { .quick { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+.quick li {
+  display: flex;
+}
 
 .quick__card {
+  flex: 1;
   display: grid;
   grid-template-columns: auto 1fr;
   gap: 0.1rem 1rem;
@@ -61,7 +66,27 @@
 .quick__value {
   font-weight: 700;
   color: var(--color-nu-heading);
-  overflow-wrap: anywhere;
+}
+
+/* Tablets: three narrow cards, so the icon sits above the text. */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .quick__card {
+    grid-template-columns: 1fr;
+    align-content: start;
+    gap: 0.35rem;
+    padding: 1.1rem;
+  }
+
+  .quick__icon {
+    grid-row: auto;
+    width: 2.5rem;
+    height: 2.5rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .quick__value {
+    font-size: 0.9375rem;
+  }
 }
 
 .contact__grid {

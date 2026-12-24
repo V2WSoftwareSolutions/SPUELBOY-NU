@@ -20,6 +20,9 @@ export class ContactPage {
   protected readonly germany = NU_OFFICES.find((office) => office.id === 'germany') ?? null;
   protected readonly whatsapp = this.india.links?.find((link) => link.kind === 'whatsapp')?.href ?? null;
 
+  protected readonly emailUser = (this.india.email ?? '').split('@')[0];
+  protected readonly emailDomain = (this.india.email ?? '').split('@')[1] ?? '';
+
   protected readonly mapQuery = 'Ganga Nagar, Bengaluru 560032, Karnataka, India';
   protected readonly mapHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(this.mapQuery)}`;
   // A fixed address from our own data — never visitor input.

@@ -186,3 +186,46 @@
   .gallery__main img,
   .gallery__viewer { animation: none; }
 }
+
+/* Phones: smaller thumbnails so the whole row — 3D tile included — fits
+   without sideways scrolling; and no visible scrollbar if it ever has to. */
+.gallery__thumbs {
+  scrollbar-width: none;
+}
+
+.gallery__thumbs::-webkit-scrollbar {
+  display: none;
+}
+
+@media (max-width: 639px) {
+  .gallery__thumbs {
+    gap: 0.5rem;
+  }
+
+  .thumb {
+    width: 3.75rem;
+    height: 3.75rem;
+    padding: 0.3rem;
+    border-radius: 0.75rem;
+  }
+
+  .thumb--3d svg {
+    width: 1.15rem;
+    height: 1.15rem;
+  }
+
+  .thumb__label {
+    font-size: 0.875rem;
+  }
+
+  .thumb__sub {
+    display: none;
+  }
+
+  .open3d {
+    top: 0.75rem;
+    right: 0.75rem;
+    padding: 0.45rem 0.8rem;
+    font-size: 0.75rem;
+  }
+}

@@ -125,3 +125,15 @@
   margin-top: auto;
   padding-top: 1.5rem;
 }
+
+/* Tablets: a pair of features stacks, so each one lies picture-beside-text
+   rather than as a tall card. */
+@media (min-width: 640px) and (max-width: 959px) {
+  :host(.compact) .feature {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  }
+
+  :host(.compact) .feature__media {
+    aspect-ratio: auto;
+  }
+}

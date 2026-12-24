@@ -385,3 +385,10 @@
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+
+/* Tablets: one line per row, picture beside the text instead of above it. */
+@media (min-width: 640px) and (max-width: 859px) {
+  .line__link { flex-direction: row; }
+  .line__media { flex: 0 0 44%; aspect-ratio: auto; min-height: 13rem; }
+  .line__body { align-self: center; }
+}

@@ -28,7 +28,14 @@
 
 .product__grid {
   display: grid;
+  /* minmax(0, …) and min-width: 0 stop the thumbnail strip from widening the
+     column past the screen on phones. */
+  grid-template-columns: minmax(0, 1fr);
   gap: 2rem;
+}
+
+.product__grid > * {
+  min-width: 0;
 }
 
 @media (min-width: 1024px) {

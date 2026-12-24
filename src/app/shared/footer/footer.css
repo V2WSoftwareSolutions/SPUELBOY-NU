@@ -161,3 +161,8 @@
   font-size: 0.8125rem;
   color: #87919a;
 }
+
+/* Room under the last line for the floating WhatsApp button. */
+.footer__bottom {
+  padding-bottom: 5.5rem;
+}
