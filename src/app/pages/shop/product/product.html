@@ -12,48 +12,19 @@
 
   <section class="product">
     <div class="page-container product__grid">
-      <!-- Media: 3D view or real pictures -->
+      <!-- Media: real pictures first; the 3D view is the last thumbnail -->
       <div class="media">
-        @if (device(); as device) {
-          <div class="media__switch" role="tablist" aria-label="How to view the product">
-            <button
-              type="button"
-              role="tab"
-              class="media__tab"
-              id="tab-3d"
-              aria-controls="panel-media"
-              [attr.aria-selected]="view() === '3d'"
-              (click)="view.set('3d')"
-            >
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Zm0 0v18m8-13.5-8 4.5-8-4.5" /></svg>
-              3D view
-            </button>
-            <button
-              type="button"
-              role="tab"
-              class="media__tab"
-              id="tab-photos"
-              aria-controls="panel-media"
-              [attr.aria-selected]="view() === 'photos'"
-              (click)="view.set('photos')"
-            >
-              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><circle cx="9" cy="10" r="1.6" /><path d="m4 18 5.5-5.5L14 17l2.5-2.5L21 19" /></svg>
-              Real pictures
-              @if (item.gallery.length) {
-                <span class="media__count">{{ item.gallery.length }}</span>
-              }
-            </button>
-          </div>
-          <div id="panel-media" role="tabpanel" [attr.aria-labelledby]="view() === '3d' ? 'tab-3d' : 'tab-photos'">
-            @if (view() === '3d') {
-              <app-product-viewer [config]="device.viewer" [productName]="item.name" />
-            } @else {
-              <app-product-gallery [images]="item.gallery" [icon]="item.icon" [productName]="item.name" />
-            }
-          </div>
-        } @else {
-          <app-product-gallery [images]="item.gallery" [icon]="item.icon" [productName]="item.name" />
-        }
+        <ng-template #viewer3d>
+          @if (device(); as device) {
+            <app-product-viewer [config]="device.viewer" [productName]="item.name" />
+          }
+        </ng-template>
+        <app-product-gallery
+          [images]="item.gallery"
+          [icon]="item.icon"
+          [productName]="item.name"
+          [viewer]="device() ? viewer3d : null"
+        />
       </div>
 
       <!-- Copy and actions -->

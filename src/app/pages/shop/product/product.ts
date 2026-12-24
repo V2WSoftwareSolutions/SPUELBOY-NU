@@ -15,12 +15,11 @@ import { ProductGallery } from '../../../shared/product-gallery/product-gallery'
 import { ProductViewer3d } from '../../../shared/product-viewer/product-viewer';
 import { VideoPlayer } from '../../../shared/video-player/video-player';
 
-type MediaView = '3d' | 'photos';
 type PanelId = 'specs' | 'included';
 
 /**
- * One product: the 3D view and the real pictures side by side behind a
- * switch, the copy and highlights, the quote button, the catalogue download,
+ * One product: the real pictures (with the 3D view as the last thumbnail),
+ * the copy and highlights, the quote button, the catalogue download,
  * the specification and delivery contents, its how-to videos and the rest of
  * its line. The line and slug come from the URL as inputs.
  */
@@ -82,14 +81,11 @@ export class ProductPage {
     return pool.filter((other) => other.slug !== item.slug).slice(0, 4);
   });
 
-  protected readonly view = signal<MediaView>('3d');
   protected readonly openPanel = signal<PanelId | null>('specs');
 
   constructor() {
     effect(() => {
       const item = this.item();
-      // A product with a 3D model opens on it; the rest open on their photos.
-      this.view.set(this.device() ? '3d' : 'photos');
       this.openPanel.set('specs');
       if (!item) {
         this.title.setTitle('Product not found — SPÜLBOY® India');
