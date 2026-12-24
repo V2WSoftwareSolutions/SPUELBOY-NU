@@ -55,6 +55,31 @@ const NU_PHOTOS: Record<'front' | 'angle' | 'top' | 'dimensions', GalleryImage> 
   },
 };
 
+/**
+ * Neptun T2000 pictures. No studio photo was supplied, so the main picture is
+ * rendered from the site's own 3D model; the second is the in-sink photo from
+ * the product catalogue (small, so shown as a cover photo). DATA TODO — replace
+ * the render with a real studio photo when Chef Tree supplies one.
+ */
+const NEPTUN_PHOTOS: Record<'render' | 'inSink', GalleryImage> = {
+  render: {
+    src: '/gallery/neptun-t2000-render.webp',
+    alt: 'SPÜLBOY® Neptun T2000: white brush pot with grey rim and base, two grey spray cones and the connection hose',
+    width: 692,
+    height: 692,
+    caption: 'Neptun T2000',
+    fit: 'contain',
+  },
+  inSink: {
+    src: '/gallery/neptun-t2000-in-sink.webp',
+    alt: 'Neptun T2000 standing in a stainless-steel bar sink, with the brushes in the pot and the spray cones beside it',
+    width: 410,
+    height: 257,
+    caption: 'In use — standing in the sink',
+    fit: 'cover',
+  },
+};
+
 export const CATALOG_LINES: CatalogLine[] = [
   {
     id: 'nu-line',
@@ -73,8 +98,8 @@ export const CATALOG_LINES: CatalogLine[] = [
     title: 'Classic Line',
     lead: 'The legendary in-sink washers with the patented sealed base and the 2-step head valve. Simple, sturdy and economical — the choice of bars around the world for decades.',
     teaser: 'Neptun T2000 — the legendary in-sink glass washer.',
-    image: null,
-    imageAlt: '',
+    image: NEPTUN_PHOTOS.render.src,
+    imageAlt: NEPTUN_PHOTOS.render.alt,
   },
   {
     id: 'consumables',
@@ -149,7 +174,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
       '2-step head valve and two perforated spray poles',
       'Patented sealed base — nothing to unscrew for cleaning',
     ],
-    gallery: [],
+    gallery: [NEPTUN_PHOTOS.render, NEPTUN_PHOTOS.inSink],
     icon: 'device',
     videos: ['VAQq4S6-iVM', 'wiQpNjH_JpU'],
     featured: true,

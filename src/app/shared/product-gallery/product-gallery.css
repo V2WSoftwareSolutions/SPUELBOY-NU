@@ -34,6 +34,7 @@
 .gallery__main img.cover {
   object-fit: cover;
   padding: 0;
+  mix-blend-mode: normal;
 }
 
 .gallery__main figcaption {
