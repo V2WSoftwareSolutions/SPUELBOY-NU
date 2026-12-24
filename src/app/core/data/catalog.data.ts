@@ -56,19 +56,41 @@ const NU_PHOTOS: Record<'front' | 'angle' | 'top' | 'dimensions', GalleryImage> 
 };
 
 /**
- * Neptun T2000 pictures. No studio photo was supplied, so the main picture is
- * rendered from the site's own 3D model; the second is the in-sink photo from
- * the product catalogue (small, so shown as a cover photo). DATA TODO — replace
- * the render with a real studio photo when Chef Tree supplies one.
+ * Neptun T2000 pictures: the manufacturer's product photos from spuelboy.de
+ * (item 1670), plus the in-sink photo from the product catalogue.
  */
-const NEPTUN_PHOTOS: Record<'render' | 'inSink', GalleryImage> = {
-  render: {
-    src: '/gallery/neptun-t2000-render.webp',
-    alt: 'SPÜLBOY® Neptun T2000: white brush pot with grey rim and base, two grey spray cones and the connection hose',
-    width: 692,
-    height: 692,
-    caption: 'Neptun T2000',
+const NEPTUN_PHOTOS: Record<'front' | 'underside' | 'baseDetail' | 'connection' | 'inSink', GalleryImage> = {
+  front: {
+    src: '/gallery/neptun-t2000-front.webp',
+    alt: 'SPÜLBOY® Neptun T2000: brushed-steel brush pot with the SPÜLBOY® logo, grey rim and base, and two grey spray cones',
+    width: 450,
+    height: 450,
+    caption: 'Neptun T2000, grey',
     fit: 'contain',
+  },
+  underside: {
+    src: '/gallery/neptun-t2000-underside.webp',
+    alt: 'The Neptun T2000 from below: the sealed base with its three suction feet and the spray cones',
+    width: 450,
+    height: 450,
+    caption: 'Sealed base with suction feet',
+    fit: 'contain',
+  },
+  baseDetail: {
+    src: '/gallery/neptun-t2000-base-detail.webp',
+    alt: 'Close-up of the Neptun T2000 base between the brush pot and the spray cone',
+    width: 450,
+    height: 450,
+    caption: 'Base and spray cone',
+    fit: 'cover',
+  },
+  connection: {
+    src: '/gallery/neptun-t2000-connection.webp',
+    alt: 'Close-up of the easy clix® hose connection under the Neptun T2000 base',
+    width: 450,
+    height: 450,
+    caption: 'easy clix® connection',
+    fit: 'cover',
   },
   inSink: {
     src: '/gallery/neptun-t2000-in-sink.webp',
@@ -106,8 +128,8 @@ export const CATALOG_LINES: CatalogLine[] = [
     title: 'Classic Line',
     lead: 'The legendary in-sink washers with the patented sealed base and the 2-step head valve. Simple, sturdy and economical — the choice of bars around the world for decades.',
     teaser: 'Neptun T2000 — the legendary in-sink glass washer.',
-    image: NEPTUN_PHOTOS.render.src,
-    imageAlt: NEPTUN_PHOTOS.render.alt,
+    image: NEPTUN_PHOTOS.front.src,
+    imageAlt: NEPTUN_PHOTOS.front.alt,
   },
   {
     id: 'consumables',
@@ -182,7 +204,13 @@ export const CATALOG_ITEMS: CatalogItem[] = [
       '2-step head valve and two perforated spray poles',
       'Patented sealed base — nothing to unscrew for cleaning',
     ],
-    gallery: [NEPTUN_PHOTOS.render, NEPTUN_PHOTOS.inSink],
+    gallery: [
+      NEPTUN_PHOTOS.front,
+      NEPTUN_PHOTOS.underside,
+      NEPTUN_PHOTOS.baseDetail,
+      NEPTUN_PHOTOS.connection,
+      NEPTUN_PHOTOS.inSink,
+    ],
     icon: 'device',
     videos: ['VAQq4S6-iVM', 'wiQpNjH_JpU'],
     featured: true,

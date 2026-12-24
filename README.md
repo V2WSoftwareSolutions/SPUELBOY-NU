@@ -86,8 +86,7 @@ All content is data; no component has to change for a content edit.
 
 - **Real pictures** — put photos in `public/gallery/` and list them in an item's `gallery`. The
   consumables and spare parts use the manufacturer's shop photos from spuelboy.de
-  (`public/gallery/parts/`); the Neptun T2000's main picture is a render of the 3D model until a
-  studio photo is supplied. An item without photos falls back to a drawn "Photo coming soon" tile.
+  (`public/gallery/parts/`), and the Neptun T2000 uses its spuelboy.de product photos (item 1670). An item without photos falls back to a drawn "Photo coming soon" tile.
   Photos on a white or transparent background blend into the tiles best.
 - **People** — add portraits (square, ≥ 600 px) to `public/people/` and set `photo`.
 - **Range** — NU® PORTABLE and NU® BUILT-IN (NU® Line), Neptun T2000 (Classic Line), plus their
