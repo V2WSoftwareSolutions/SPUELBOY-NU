@@ -12,9 +12,12 @@ import { CatalogItem, CatalogLine, CatalogLineId, GalleryImage } from '../models
  * an empty gallery shows a drawn tile ("Photo coming soon") until Chef Tree
  * supplies its photographs: drop the file in `public/gallery/` and add an entry.
  *
- * DATA TODO — model descriptions for NU® water+, NU® pro Iceblue and Twin-Go T
- * are kept to what the manufacturer publishes; confirm the details, pack sizes
- * and article numbers with Schäfer Produkte GmbH before launch.
+ * The range is deliberately focused: NU® PORTABLE and NU® BUILT-IN in the NU®
+ * Line, the Neptun T2000 in the Classic Line, plus the consumables and spares
+ * for them. `fits` lists the line(s) a consumable or spare belongs to, so each
+ * line page can show the tabs and parts for its devices.
+ *
+ * DATA TODO — confirm pack sizes and article numbers with Schäfer Produkte GmbH.
  */
 
 const NU_PHOTOS: Record<'front' | 'angle' | 'top' | 'dimensions', GalleryImage> = {
@@ -59,7 +62,7 @@ export const CATALOG_LINES: CatalogLine[] = [
     eyebrow: 'The NU® generation',
     title: 'NU® Line',
     lead: 'The newest SPÜLBOY® generation: a sealed hygienic design with no corners or edges, fresh-water circulation and a brush set you change in seconds. Portable or built into the counter.',
-    teaser: 'Portable or built-in, in standard, water+ and the antimicrobial pro Iceblue finish.',
+    teaser: 'NU® PORTABLE and NU® BUILT-IN — the newest SPÜLBOY® generation.',
     image: NU_PHOTOS.angle.src,
     imageAlt: NU_PHOTOS.angle.alt,
   },
@@ -69,7 +72,7 @@ export const CATALOG_LINES: CatalogLine[] = [
     eyebrow: 'CLASSIC & ECO Line',
     title: 'Classic Line',
     lead: 'The legendary in-sink washers with the patented sealed base and the 2-step head valve. Simple, sturdy and economical — the choice of bars around the world for decades.',
-    teaser: 'Neptun T2000, Twin-Go T and the umbra-grey SIGNATURE COLLECTION.',
+    teaser: 'Neptun T2000 — the legendary in-sink glass washer.',
     image: null,
     imageAlt: '',
   },
@@ -129,69 +132,6 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     videos: ['Cbth9lRYjVE', 'IefycQYpEv0'],
     featured: true,
   },
-  {
-    slug: 'nu-water-plus',
-    line: 'nu-line',
-    kind: 'device',
-    name: 'SPÜLBOY NU® water+',
-    eyebrow: 'NU® Line · water+',
-    tagline: 'The NU® platform, in the water+ edition.',
-    summary:
-      'The water+ edition of the NU® — the same sealed hygienic body, brush set and head valve as the NU® standard. Ask our team which version suits your counter and water supply.',
-    highlights: [
-      'Same sealed NU® body and brush set',
-      'Available as portable and built-in',
-      'Cleans without electricity, with cold fresh water',
-      'Ask for the water+ flyer and specification',
-    ],
-    gallery: [],
-    icon: 'device',
-    specGroups: [
-      {
-        title: 'At a glance',
-        items: [
-          { label: 'Line', value: 'NU® Line — water+ edition' },
-          { label: 'Versions', value: 'Portable and built-in' },
-          { label: 'Outer dimensions (W × D × H)', value: '397 × 270 × 337 mm', note: 'As the NU® standard body.' },
-          { label: 'Certification', value: 'DIN 6653-3 · made in Germany' },
-          { label: 'Specification', value: 'On request' },
-        ],
-      },
-    ],
-    videos: ['Cbth9lRYjVE'],
-  },
-  {
-    slug: 'nu-pro-iceblue',
-    line: 'nu-line',
-    kind: 'device',
-    name: 'SPÜLBOY NU® pro Iceblue',
-    eyebrow: 'NU® Line · pro Iceblue',
-    tagline: 'The NU® with an antimicrobial finish.',
-    summary:
-      'The NU® in its pro Iceblue finish: an antimicrobial surface that works against viruses, fungi and bacteria, on top of the sealed hygienic design. For venues where hygiene is the first question.',
-    highlights: [
-      'Antimicrobial pro Iceblue surface',
-      'Effective against viruses, fungi and bacteria',
-      'Available as portable and built-in',
-      'Same brush set and consumables as every NU®',
-    ],
-    gallery: [],
-    icon: 'device',
-    specGroups: [
-      {
-        title: 'At a glance',
-        items: [
-          { label: 'Line', value: 'NU® Line — pro Iceblue' },
-          { label: 'Finish', value: 'Antimicrobial, effective against viruses, fungi and bacteria' },
-          { label: 'Versions', value: 'Portable and built-in' },
-          { label: 'Outer dimensions (W × D × H)', value: '397 × 270 × 337 mm' },
-          { label: 'Certification', value: 'DIN 6653-3 · made in Germany' },
-        ],
-      },
-    ],
-    videos: ['Cbth9lRYjVE'],
-  },
-
   /* ---------------------------------------------------------- Classic Line */
   {
     slug: 'neptun-t2000',
@@ -214,67 +154,12 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     videos: ['VAQq4S6-iVM', 'wiQpNjH_JpU'],
     featured: true,
   },
-  {
-    slug: 'twin-go-t',
-    line: 'classic-line',
-    kind: 'device',
-    name: 'SPÜLBOY® Twin-Go T',
-    eyebrow: 'Classic Line · Twin-Go',
-    tagline: 'Classic hygiene, in a portable body.',
-    summary:
-      'The Twin-Go T brings the Classic brush set and head valve into a closed, portable body. It shares its brushes with the Neptun T2000, so one set of spares covers both.',
-    highlights: [
-      'Closed base in the SPÜLBOY® hygienic design',
-      'Uses the CLASSIC brush set of the Neptun T2000',
-      'Automatic fresh-water refill of the pre-wash',
-      'Easy clix® quick connection',
-    ],
-    gallery: [],
-    icon: 'device',
-    specGroups: [
-      {
-        title: 'At a glance',
-        items: [
-          { label: 'Line', value: 'Classic Line' },
-          { label: 'Brushes', value: 'CLASSIC brush set — brush strip & middle brush (as Neptun T2000)' },
-          { label: 'Connection', value: 'Easy clix® 3/8" standard hose' },
-          { label: 'Certification', value: 'DIN 6653-3 · made in Germany' },
-          { label: 'Dimensions', value: 'On request' },
-        ],
-      },
-    ],
-    videos: ['ssC2V9V1mxo'],
-  },
-  {
-    slug: 'signature-t2000-umbra',
-    line: 'classic-line',
-    kind: 'device',
-    name: 'SIGNATURE COLLECTION T2000 umbra XL',
-    eyebrow: 'Classic Line · Signature',
-    tagline: 'The Neptun T2000 in umbra-grey metallic.',
-    summary:
-      'The Neptun T2000 with a subtle umbra-grey metallic surface, delivered as an all-inclusive set with glass washing tabs, brush cleaner and an extra large and XL brush head.',
-    highlights: [
-      'Umbra-grey metallic finish',
-      'Glass washing tabs and brush cleaner included',
-      'One large and one XL brush head for tall glasses',
-      'Same 2-step head valve as the Neptun T2000',
-    ],
-    gallery: [],
-    icon: 'device',
-    includedInBox: [
-      'Neptun T2000 in umbra-grey metallic',
-      'Original glass washing tabs',
-      'Brush cleaner',
-      'One large and one XL brush head',
-    ],
-    videos: ['VAQq4S6-iVM'],
-  },
 
   /* ------------------------------------------------- Consumables & spares */
   {
     slug: 'nu-glass-washing-tabs',
     line: 'consumables',
+    fits: ['nu-line'],
     kind: 'consumable',
     name: 'NU® glass washing tabs',
     eyebrow: 'Consumable · NU® Line',
@@ -303,6 +188,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     slug: 'nu-brush-sanitizer',
     line: 'consumables',
+    fits: ['nu-line'],
     kind: 'consumable',
     name: 'NU® brush sanitizer',
     eyebrow: 'Consumable · NU® Line',
@@ -326,12 +212,13 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     slug: 'classic-glass-washing-tabs',
     line: 'consumables',
+    fits: ['classic-line'],
     kind: 'consumable',
     name: 'CLASSIC glass washing tabs',
     eyebrow: 'Consumable · Classic Line',
-    tagline: 'The original tab for the Classic & ECO devices.',
+    tagline: 'The original tab for the Neptun T2000.',
     summary:
-      'For Neptun T2000, Twin-Go T and every Classic device. With the original tabs SPÜLBOY® guarantees 100% bacteria- and 99.9% virus-free results.',
+      'The original tab for the Neptun T2000. With the original tabs SPÜLBOY® guarantees 100% bacteria- and 99.9% virus-free results.',
     highlights: ['Slow release from the brush pot', 'Softens the water', 'Biodegradable'],
     gallery: [],
     icon: 'tabs',
@@ -339,11 +226,12 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     slug: 'classic-brush-sanitizer',
     line: 'consumables',
+    fits: ['classic-line'],
     kind: 'consumable',
     name: 'CLASSIC brush sanitizer',
     eyebrow: 'Consumable · Classic Line',
-    tagline: 'Daily care for Classic brushes.',
-    summary: 'Powder for the overnight clean of the Classic brushes — rinses out beer residue and keeps the device fresh.',
+    tagline: 'Daily care for the Neptun T2000 brushes.',
+    summary: 'Powder for the overnight clean of the Neptun T2000 brushes — rinses out beer residue and keeps the device fresh.',
     highlights: ['Overnight brush cleaning', 'Gentle on bristles'],
     gallery: [],
     icon: 'powder',
@@ -351,35 +239,38 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     slug: 'nu-brush-set',
     line: 'consumables',
+    fits: ['nu-line'],
     kind: 'spare',
     name: 'NU® Sanitized® brush set',
     eyebrow: 'Spare part · NU® Line',
     tagline: 'Change the brushes — and the NU® is like new.',
     summary: 'The replacement brush set for every NU® device. Changing it is the main maintenance the NU® needs.',
-    highlights: ['Fits NU® portable and built-in', 'Change in seconds'],
+    highlights: ['Fits NU® PORTABLE and NU® BUILT-IN', 'Change in seconds'],
     gallery: [],
     icon: 'brush',
   },
   {
     slug: 'classic-brush-set',
     line: 'consumables',
+    fits: ['classic-line'],
     kind: 'spare',
     name: 'CLASSIC brush strip & centre brush',
     eyebrow: 'Spare part · Classic Line',
-    tagline: 'For Neptun T2000 and Twin-Go T.',
+    tagline: 'The brushes of the Neptun T2000.',
     summary: 'The standard brush strip and the bayonet centre brush of the Classic Line.',
-    highlights: ['Fits Neptun T2000 and Twin-Go T', 'Polyamide bristles'],
+    highlights: ['Fits the Neptun T2000', 'Polyamide bristles'],
     gallery: [],
     icon: 'brush',
   },
   {
     slug: 'classic-brush-head',
     line: 'consumables',
+    fits: ['classic-line'],
     kind: 'spare',
     name: 'CLASSIC brush head, standard',
     eyebrow: 'Spare part · Classic Line',
     tagline: 'The radial head that cleans the rim.',
-    summary: 'Standard brush head for the Classic devices, in a pack of 10.',
+    summary: 'Standard brush head for the Neptun T2000, in a pack of 10.',
     highlights: ['Pack of 10'],
     pack: 'Pack of 10',
     gallery: [],
@@ -388,6 +279,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     slug: 'head-valve-2-step',
     line: 'consumables',
+    fits: ['classic-line'],
     kind: 'spare',
     name: '2-step head valve',
     eyebrow: 'Spare part · Classic Line',
@@ -401,18 +293,20 @@ export const CATALOG_ITEMS: CatalogItem[] = [
   {
     slug: 'glass-protection-ring',
     line: 'consumables',
+    fits: ['classic-line'],
     kind: 'spare',
     name: 'Glass protection ring',
     eyebrow: 'Spare part · Classic Line',
     tagline: 'Cushions the glass on the pot rim.',
-    summary: 'The grey ring rolled over the brush-pot rim of the Classic devices.',
-    highlights: ['For the Classic brush pot'],
+    summary: 'The grey ring rolled over the brush-pot rim of the Neptun T2000.',
+    highlights: ['For the Neptun T2000 brush pot'],
     gallery: [],
     icon: 'ring',
   },
   {
     slug: 'easy-clix-hose',
     line: 'consumables',
+    fits: ['nu-line', 'classic-line'],
     kind: 'spare',
     name: 'Standard hose, easy clix® 3/8"',
     eyebrow: 'Connection',
@@ -433,6 +327,11 @@ export function catalogLine(id: CatalogLineId): CatalogLine {
 
 export function itemsInLine(id: CatalogLineId): CatalogItem[] {
   return CATALOG_ITEMS.filter((item) => item.line === id);
+}
+
+/** The tabs and spares for a device line, e.g. everything that fits the NU® Line. */
+export function accessoriesFor(id: CatalogLineId): CatalogItem[] {
+  return CATALOG_ITEMS.filter((item) => item.fits?.includes(id));
 }
 
 export function findItem(slug: string): CatalogItem | undefined {

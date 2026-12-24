@@ -36,3 +36,12 @@
 }
 
 .group-title:first-of-type { margin-top: 0; }
+
+.features {
+  display: grid;
+  gap: 1.5rem;
+}
+
+@media (min-width: 960px) {
+  .features--pair { grid-template-columns: 1fr 1fr; }
+}

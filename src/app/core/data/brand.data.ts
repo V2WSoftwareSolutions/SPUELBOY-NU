@@ -54,7 +54,7 @@ export const MILESTONES: Milestone[] = [
     marker: 'The NU® generation',
     title: 'NU® — hygienic design, rethought',
     text:
-      'The NU® Line arrives with a sealed body without corners or edges, fresh-water circulation and brushes that change in seconds — portable or built-in, and in an antimicrobial pro Iceblue finish.',
+      'The NU® Line arrives with a sealed body without corners or edges, fresh-water circulation and brushes that change in seconds — as NU® PORTABLE or NU® BUILT-IN.',
   },
   {
     marker: 'Today',
@@ -104,7 +104,7 @@ export const PILLARS: Pillar[] = [
 export const QUALITY_PROMISES = [
   {
     title: 'Hygienic design',
-    text: 'Closed bases on the Neptun T2000, Twin-Go and NU® keep dirt and germs out — nothing to unscrew for cleaning.',
+    text: 'The closed bases of the Neptun T2000 and the NU® keep dirt and germs out — nothing to unscrew for cleaning.',
   },
   {
     title: 'Automatic fresh water',

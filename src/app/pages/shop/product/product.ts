@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, effect, inject, input, si
 import { Meta, Title } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
 
-import { CATALOG_ITEMS, catalogLine, findItem } from '../../../core/data/catalog.data';
+import { CATALOG_ITEMS, accessoriesFor, catalogLine, findItem } from '../../../core/data/catalog.data';
 import { VIDEOS } from '../../../core/data/info.data';
 import { NU_CATALOGUE, NU_OFFICES, NU_PRODUCTS } from '../../../core/data/nu-products.data';
 import { CatalogLineId } from '../../../core/models/site.model';
@@ -69,7 +69,12 @@ export class ProductPage {
   protected readonly related = computed(() => {
     const item = this.item();
     if (!item) return [];
-    return CATALOG_ITEMS.filter((other) => other.line === item.line && other.slug !== item.slug).slice(0, 4);
+    // A device suggests the other devices of its line, then the tabs and spares for it.
+    const pool =
+      item.kind === 'device'
+        ? [...CATALOG_ITEMS.filter((other) => other.line === item.line), ...accessoriesFor(item.line)]
+        : CATALOG_ITEMS.filter((other) => other.line === item.line);
+    return pool.filter((other) => other.slug !== item.slug).slice(0, 4);
   });
 
   protected readonly view = signal<MediaView>('3d');

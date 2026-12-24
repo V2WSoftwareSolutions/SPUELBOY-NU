@@ -127,12 +127,6 @@ export const VIDEOS: VideoItem[] = [
     product: 'neptun-t2000',
   },
   {
-    id: 'ssC2V9V1mxo',
-    title: 'SPÜLBOY® Twin-Go T — how to connect',
-    text: 'Setting up the portable Twin-Go T.',
-    product: 'twin-go-t',
-  },
-  {
     id: 'X-ewDL2FIak',
     title: 'SPÜLBOY® — how to use',
     text: 'The wash routine in a minute: tab, brush, drain, rinse.',

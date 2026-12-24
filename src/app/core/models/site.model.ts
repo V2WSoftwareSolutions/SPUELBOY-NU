@@ -78,6 +78,8 @@ export interface CatalogItem {
   /** Specification for items without a `device` entry. */
   specGroups?: NuSpecGroup[];
   includedInBox?: string[];
+  /** For consumables and spares: the device line(s) they belong to. */
+  fits?: CatalogLineId[];
   /** Pack size, e.g. "500 g can · 100 tabs". */
   pack?: string;
   /** YouTube ids of the matching how-to videos. */

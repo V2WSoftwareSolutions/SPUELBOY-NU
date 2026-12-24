@@ -74,10 +74,6 @@ const sharedSpecs = (): NuSpecGroup[] => [
       { label: 'Company certification', value: 'DIN EN ISO 9001:2015' },
       { label: 'Device certification', value: 'DIN 6653-3' },
       { label: 'Hygiene', value: '100% hygiene — tested by independent institutes' },
-      {
-        label: 'Antimicrobial protection',
-        value: 'NU® pro Iceblue finish: highly effective against viruses, fungi and bacteria',
-      },
       { label: 'Consumables', value: 'Original SPÜLBOY® tabs — highly effective and biodegradable' },
     ],
   },
@@ -185,7 +181,7 @@ export const NU_PRODUCTS: NuProduct[] = [
       'Cut-out template supplied — no custom fabrication needed',
       'Flush, sealed rim with no corners, edges or indentations',
       'Frees the second sink for service while glasses are washed',
-      'Available in the antimicrobial NU® pro Iceblue finish',
+      'Same brush set and consumables as the NU® PORTABLE',
     ],
     includedInBox: [
       'NU® BUILT-IN device with Sanitized® brush set',
@@ -342,7 +338,7 @@ export const NU_PRODUCTS: NuProduct[] = [
           {
             label: 'Brush set',
             value: 'CLASSIC brush set — brush strip & middle brush',
-            note: 'Fits the Neptun T2000 and the Twin-Go T.',
+            note: 'Fits the Neptun T2000.',
           },
           { label: 'Brush head', value: 'Brush head standard — pack of 10' },
           { label: 'Consumables', value: 'CLASSIC glass washing tablets & brush sanitizer powder' },

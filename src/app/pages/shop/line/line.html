@@ -19,11 +19,19 @@
       @if (group.title) {
         <h2 class="group-title">{{ group.title }}</h2>
       }
-      <ul class="grid-auto" style="--min: 250px">
-        @for (item of group.items; track item.slug) {
-          <li><app-product-card [item]="item" [level]="group.title ? 3 : 2" /></li>
-        }
-      </ul>
+      @if (group.featured) {
+        <ul class="features" [class.features--pair]="group.items.length > 1">
+          @for (item of group.items; track item.slug) {
+            <li><app-device-feature [item]="item" [compact]="group.items.length > 1" /></li>
+          }
+        </ul>
+      } @else {
+        <ul class="grid-auto" style="--min: 240px">
+          @for (item of group.items; track item.slug) {
+            <li><app-product-card [item]="item" /></li>
+          }
+        </ul>
+      }
     }
   </div>
 </section>

@@ -3,7 +3,7 @@ import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
-import { CATALOG_ITEMS, CATALOG_LINES, itemPath, itemsInLine } from './catalog.data';
+import { CATALOG_ITEMS, CATALOG_LINES, accessoriesFor, itemPath, itemsInLine } from './catalog.data';
 import { VIDEOS } from './info.data';
 import { NAVIGATION } from './navigation.data';
 import { NU_PRODUCTS } from './nu-products.data';
@@ -14,6 +14,17 @@ describe('catalogue', () => {
     const slugs = CATALOG_ITEMS.map((item) => item.slug);
     expect(new Set(slugs).size).toBe(slugs.length);
     for (const slug of slugs) expect(slug).toMatch(/^[a-z0-9-]+$/);
+  });
+
+  it('sells exactly the three devices: NU® PORTABLE, NU® BUILT-IN and Neptun T2000', () => {
+    expect(itemsInLine('nu-line').map((item) => item.slug)).toEqual(['nu-portable', 'nu-built-in']);
+    expect(itemsInLine('classic-line').map((item) => item.slug)).toEqual(['neptun-t2000']);
+  });
+
+  it('assigns every consumable and spare to at least one device line', () => {
+    for (const item of itemsInLine('consumables')) expect(item.fits?.length, item.slug).toBeGreaterThan(0);
+    expect(accessoriesFor('nu-line').length).toBeGreaterThan(0);
+    expect(accessoriesFor('classic-line').length).toBeGreaterThan(0);
   });
 
   it('puts at least one item in every line', () => {

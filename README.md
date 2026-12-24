@@ -73,8 +73,10 @@ All content is data; no component has to change for a content edit.
   without photos show a drawn tile marked "Photo coming soon". Photos on a white background blend
   into the tiles; cut-outs work best.
 - **People** — add portraits (square, ≥ 600 px) to `public/people/` and set `photo`.
-- **DATA TODO** — marked in the data files: milestone years, the NU® water+ / pro Iceblue /
-  Twin-Go T details, article numbers and weights, and the team profiles.
+- **Range** — NU® PORTABLE and NU® BUILT-IN (NU® Line), Neptun T2000 (Classic Line), plus their
+  consumables and spares. A consumable's `fits` puts it on the matching line page too.
+- **DATA TODO** — marked in the data files: milestone years, article numbers and weights, and the
+  team profiles.
 - **Videos** load nothing from YouTube until a visitor presses play (youtube-nocookie).
 
 ## The 3D viewer
