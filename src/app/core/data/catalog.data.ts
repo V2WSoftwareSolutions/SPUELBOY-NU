@@ -80,6 +80,14 @@ const NEPTUN_PHOTOS: Record<'render' | 'inSink', GalleryImage> = {
   },
 };
 
+/**
+ * Photos of the consumables and spare parts, from the manufacturer's shop at
+ * spuelboy.de (450 × 450 cut-outs on a transparent background).
+ */
+function partPhoto(slug: string, alt: string): GalleryImage {
+  return { src: `/gallery/parts/${slug}.webp`, alt, width: 450, height: 450, fit: 'contain' };
+}
+
 export const CATALOG_LINES: CatalogLine[] = [
   {
     id: 'nu-line',
@@ -245,7 +253,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     summary:
       'The original tab for the Neptun T2000. With the original tabs SPÜLBOY® guarantees 100% bacteria- and 99.9% virus-free results.',
     highlights: ['Slow release from the brush pot', 'Softens the water', 'Biodegradable'],
-    gallery: [],
+    gallery: [partPhoto('classic-glass-washing-tabs', 'Orange-and-white box of SPÜLBOY® CLASSIC glass washing tabs')],
     icon: 'tabs',
   },
   {
@@ -258,7 +266,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     tagline: 'Daily care for the Neptun T2000 brushes.',
     summary: 'Powder for the overnight clean of the Neptun T2000 brushes — rinses out beer residue and keeps the device fresh.',
     highlights: ['Overnight brush cleaning', 'Gentle on bristles'],
-    gallery: [],
+    gallery: [partPhoto('classic-brush-sanitizer', 'White can of SPÜLBOY® CLASSIC brush sanitizer powder with an orange label')],
     icon: 'powder',
   },
   {
@@ -271,7 +279,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     tagline: 'Change the brushes — and the NU® is like new.',
     summary: 'The replacement brush set for every NU® device. Changing it is the main maintenance the NU® needs.',
     highlights: ['Fits NU® PORTABLE and NU® BUILT-IN', 'Change in seconds'],
-    gallery: [],
+    gallery: [partPhoto('nu-brush-set', 'NU® brush set: the curved brush strip and the round middle brush')],
     icon: 'brush',
   },
   {
@@ -284,7 +292,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     tagline: 'The brushes of the Neptun T2000.',
     summary: 'The standard brush strip and the bayonet centre brush of the Classic Line.',
     highlights: ['Fits the Neptun T2000', 'Polyamide bristles'],
-    gallery: [],
+    gallery: [partPhoto('classic-brush-set', 'SPÜLBOY® CLASSIC brush set: the curved brush strip and the bayonet middle brush')],
     icon: 'brush',
   },
   {
@@ -298,7 +306,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     summary: 'Standard brush head for the Neptun T2000, in a pack of 10.',
     highlights: ['Pack of 10'],
     pack: 'Pack of 10',
-    gallery: [],
+    gallery: [partPhoto('classic-brush-head', 'SPÜLBOY® CLASSIC standard brush head with black radial bristles on a grey base')],
     icon: 'brush',
   },
   {
@@ -312,7 +320,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     summary:
       'The patented 2-step head valve: press the glass on and fresh water rinses the inside. It also cools and wets already rinsed beer glasses before the tap.',
     highlights: ['Patented 2-step design', 'Easy to replace yourself'],
-    gallery: [],
+    gallery: [partPhoto('head-valve-2-step', 'White 2-step head valve with its black cap')],
     icon: 'valve',
   },
   {
@@ -325,7 +333,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     tagline: 'Cushions the glass on the pot rim.',
     summary: 'The grey ring rolled over the brush-pot rim of the Neptun T2000.',
     highlights: ['For the Neptun T2000 brush pot'],
-    gallery: [],
+    gallery: [partPhoto('glass-protection-ring', 'Grey glass protection ring for the brush pot')],
     icon: 'ring',
   },
   {
@@ -339,7 +347,7 @@ export const CATALOG_ITEMS: CatalogItem[] = [
     summary:
       'The connection hose with the easy clix® quick coupling: slide to OFF, attach, slide to ON — the click tells you it is locked.',
     highlights: ['3/8" wing nut for the tap', 'Easy clix® safety slide'],
-    gallery: [],
+    gallery: [partPhoto('easy-clix-hose', 'Clear braided standard hose with the orange easy clix® coupling and a 3/8" nut')],
     icon: 'hose',
   },
 ];

@@ -84,9 +84,11 @@ All content is data; no component has to change for a content edit.
 | [`core/data/info.data.ts`](src/app/core/data/info.data.ts) | FAQ, videos (YouTube ids), certifications |
 | [`core/data/navigation.data.ts`](src/app/core/data/navigation.data.ts) | The four menus |
 
-- **Real pictures** — put photos in `public/gallery/` and list them in an item's `gallery`. Items
-  without photos show a drawn tile marked "Photo coming soon". Photos on a white background blend
-  into the tiles; cut-outs work best.
+- **Real pictures** — put photos in `public/gallery/` and list them in an item's `gallery`. The
+  consumables and spare parts use the manufacturer's shop photos from spuelboy.de
+  (`public/gallery/parts/`); the Neptun T2000's main picture is a render of the 3D model until a
+  studio photo is supplied. An item without photos falls back to a drawn "Photo coming soon" tile.
+  Photos on a white or transparent background blend into the tiles best.
 - **People** — add portraits (square, ≥ 600 px) to `public/people/` and set `photo`.
 - **Range** — NU® PORTABLE and NU® BUILT-IN (NU® Line), Neptun T2000 (Classic Line), plus their
   consumables and spares. A consumable's `fits` puts it on the matching line page too.
