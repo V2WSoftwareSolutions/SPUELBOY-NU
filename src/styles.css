@@ -35,6 +35,12 @@
   --color-nu-alert: #c0392b;
 
   --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  /* The condensed capitals of spuelboy.de headings ("MEET, GREET, CLEAN."). */
+  --font-display: 'Oswald', 'Arial Narrow', 'Inter', ui-sans-serif, sans-serif;
+
+  /* The charcoal panels of the brand site, for the dark bands. */
+  --color-nu-ink: #23282d;
+  --color-nu-ink-soft: #2f353b;
 
   --radius-nu: 1.25rem;
 }
@@ -123,6 +129,219 @@
   .nu-field {
     @apply w-full rounded-xl border border-nu-hairline bg-nu-paper px-4 py-3 text-sm text-nu-body
            placeholder:text-nu-muted focus:border-nu-orange focus:outline-none;
+  }
+
+  /* ------------------------------------------------------------ page sections
+     Shared by every page so the Brand, Shop, Info and Contact pages read as
+     one site: white paper, a tinted band, and the charcoal band of the brand
+     site for emphasis. */
+
+  .section {
+    padding-block: clamp(2.75rem, 6vw, 5rem);
+  }
+
+  .section--tint {
+    background: var(--color-nu-shell);
+    border-block: 1px solid var(--color-nu-hairline);
+  }
+
+  .section--dark {
+    background: var(--color-nu-ink);
+    color: #d5dadf;
+  }
+
+  .section--dark .section-title,
+  .section--dark h2,
+  .section--dark h3 {
+    color: #fff;
+  }
+
+  .section--dark .section-lead {
+    color: #aab3bb;
+  }
+
+  .display {
+    font-family: var(--font-display);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.005em;
+    line-height: 1.08;
+  }
+
+  .section-title {
+    margin-top: 0.5rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 3.4vw, 2.6rem);
+    font-weight: 600;
+    line-height: 1.1;
+    text-transform: uppercase;
+    color: var(--color-nu-heading);
+    text-wrap: balance;
+  }
+
+  .section-lead {
+    margin-top: 0.85rem;
+    max-width: 64ch;
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    color: var(--color-nu-muted);
+  }
+
+  .section-head {
+    margin-bottom: clamp(1.75rem, 3vw, 2.5rem);
+  }
+
+  .section-head--center {
+    text-align: center;
+  }
+
+  .section-head--center .section-lead {
+    margin-inline: auto;
+  }
+
+  .grid-auto {
+    display: grid;
+    gap: 1.25rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--min, 260px)), 1fr));
+  }
+
+  .tile {
+    @apply rounded-[var(--radius-nu)] border border-nu-hairline bg-nu-paper;
+    padding: 1.5rem;
+    box-shadow: 0 6px 18px rgba(20, 24, 28, 0.04);
+  }
+
+  .tile__title {
+    font-size: 1.0625rem;
+    font-weight: 700;
+    color: var(--color-nu-heading);
+  }
+
+  .tile__text {
+    margin-top: 0.5rem;
+    font-size: 0.9375rem;
+    line-height: 1.65;
+    color: var(--color-nu-body);
+  }
+
+  /* The orange tick list used for highlights across the site. */
+  .check-list {
+    display: grid;
+    gap: 0.6rem;
+  }
+
+  .check-list li {
+    display: flex;
+    gap: 0.65rem;
+    align-items: flex-start;
+    line-height: 1.55;
+  }
+
+  .check-list li::before {
+    content: '';
+    flex: none;
+    width: 1.15rem;
+    height: 1.15rem;
+    margin-top: 0.15rem;
+    border-radius: 999px;
+    background: var(--color-nu-orange-soft)
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='m5 10.5 3.2 3.2L15 7' fill='none' stroke='%23c4530a' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+      center / 80% no-repeat;
+  }
+
+  .nu-btn-dark {
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm
+           font-semibold no-underline transition;
+    background: var(--color-nu-ink);
+    color: #fff;
+  }
+
+  .nu-btn-dark:hover {
+    background: #000;
+  }
+
+  .nu-btn-lg {
+    padding: 0.85rem 1.6rem;
+    font-size: 0.9375rem;
+  }
+
+  .nu-btn-primary svg,
+  .nu-btn-ghost svg,
+  .nu-btn-dark svg {
+    width: 1.1rem;
+    height: 1.1rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* The four-step wash routine (home page and FAQ). */
+  .steps {
+    display: grid;
+    gap: 1rem;
+  }
+
+  @media (min-width: 640px) {
+    .steps {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .steps {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  .step {
+    padding: 1.35rem;
+    border-radius: var(--radius-nu);
+    border: 1px solid var(--color-nu-hairline);
+    background: var(--color-nu-paper);
+    box-shadow: 0 6px 18px rgba(20, 24, 28, 0.05);
+  }
+
+  .step__number {
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 999px;
+    background: var(--color-nu-orange);
+    color: #fff;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1.1rem;
+  }
+
+  .step__phase {
+    display: block;
+    margin-top: 0.85rem;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-nu-orange);
+  }
+
+  .step__text {
+    margin-top: 0.4rem;
+    font-size: 0.875rem;
+    line-height: 1.6;
+    color: var(--color-nu-body);
+  }
+
+  .text-link {
+    font-weight: 600;
+    color: var(--color-nu-orange-deep);
+    text-decoration: none;
+  }
+
+  .text-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
 
   /* Visually hidden, still read by assistive tech. */

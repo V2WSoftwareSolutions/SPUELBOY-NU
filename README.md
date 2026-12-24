@@ -1,36 +1,53 @@
-# SPÜLBOY NU® — 3D landing page
+# SPÜLBOY® India — spulboy.in
 
-A single-page storefront for three SPÜLBOY® glass washers — NU® PORTABLE, NU® BUILT-IN and the
-CLASSIC & ECO Line Neptun T2000 — built with the same stack as the Chantai platform: **Angular 21 (standalone, signals, SSR) + Tailwind CSS 4**, with **three.js** for the
-interactive product view.
+The SPÜLBOY® India brand and product site, built with **Angular 21 (standalone, signals, SSR) +
+Tailwind CSS 4**, with **three.js** for the interactive product views. It follows proposal
+V2W-SB-001: four menus — **Brand, Shop, Info, Contact Us** — products shown in 3D and in real
+pictures, and a quote request on every product that is sent to the India office by e-mail.
 
-Content is taken from the official *SPÜLBOY NU® image brochure (EN)*; the Neptun T2000 follows the
-CLASSIC & ECO Line page and the parts diagram of the *SPÜLBOY® product catalogue*.
+Brand and product content follows what Schäfer Produkte GmbH publishes (spuelboy.de, the NU® image
+brochure and the product catalogue), rewritten for this site. The palette is the printed
+catalogue's: white paper, SPÜLBOY signal orange, charcoal type; headings are set in Oswald, after
+the condensed capitals of the brand site. All tokens live in [`src/styles.css`](src/styles.css).
 
-The palette follows the printed product catalogue: white paper, the SPÜLBOY signal orange for every
-heading and call to action, charcoal type, plus the catalogue's soft blue and green as secondary
-accents. All of it lives as tokens in [`src/styles.css`](src/styles.css) — change a colour there and
-the whole page follows, because no component hard-codes one.
+## Site map
 
-## What the page does
+| Menu | Page | Path |
+| --- | --- | --- |
+| — | Home: claim, product lines, a device in 3D, bestsellers, why SPÜLBOY®, routine | `/` |
+| Brand | Company history · Philosophy · India vision & mission · People | `/brand/history`, `/brand/philosophy`, `/brand/india`, `/brand/people` |
+| Shop | Overview · NU® Line · Classic Line · Consumables & spares | `/shop`, `/shop/nu-line`, `/shop/classic-line`, `/shop/consumables` |
+| Shop | One page per product: 3D view / real pictures, specification, catalogue, videos, quote | `/shop/<line>/<slug>` |
+| Info | FAQ · Product & video · Certifications | `/info/faq`, `/info/videos`, `/info/certifications` |
+| Contact Us | Enquiry form, phone, WhatsApp, e-mail, India office with map, manufacturer | `/contact` |
 
-| Area | Behaviour |
-| --- | --- |
-| Header | SPÜLBOY® lock-up, Home, the three products, Contact, quote CTA |
-| Hero | Positioning copy plus the brochure's headline numbers |
-| Products | Three: **NU® PORTABLE**, **NU® BUILT-IN** and the **CLASSIC & ECO Line Neptun T2000**, each on its own 3D stage |
-| Add-ons | Two consumable cards under the devices (glass washing tabs, brush sanitizer) — not links, hover brings the can closer |
-| 3D stage | Drag to spin a full 360°, scroll/pinch to zoom, auto-turntable, feature markers |
-| Showcase | Two play buttons: the exploded view (~2.6 s) and the glass-cleaning demo (5 s) |
-| Dropdowns | Specification and Delivery contents per product |
-| Price | A slim bar driven by data; renders "Price on request" until list prices are entered, with the product catalogue PDF for download |
-| Footer | The contact page: quote form prefilled with the product the visitor was viewing |
+Every page is prerendered at build time, including one page per catalogue item.
+
+## Request a quote
+
+Every product card and product page has a **Request a quote** button; the header has one too
+(it opens the same form with a product picker). The form is one site-wide dialog
+([`shared/quote-dialog/`](src/app/shared/quote-dialog/)): the product is filled in, the visitor adds
+quantity, name, company, city, phone, e-mail and a message, and confirms the privacy consent.
+
+`POST /api/quote` in [`src/server.ts`](src/server.ts) re-validates the request with the rules in
+[`src/shared/quote-rules.ts`](src/shared/quote-rules.ts) (shared with the browser), e-mails the full
+request to the India office (Reply-To: the visitor) and sends the visitor a thank-you e-mail
+(Reply-To: the office) — see [`src/server/quote-mail.ts`](src/server/quote-mail.ts). Spam
+protection: a hidden honeypot field (filled ⇒ silently dropped), required fields, consent, and the
+same 5-per-15-minutes per-IP limit as the contact form.
+
+> **Deployment note.** `angular.json` builds with `outputMode: "static"`, which emits only static
+> files — no Node server — and `ng serve` does not run the Express routes either. The e-mail
+> endpoints (`/api/contact`, `/api/quote`) therefore need the SSR server: switch to
+> `outputMode: "server"` with an `ssr.entry` of `src/server.ts` on a Node host, or point
+> `environment.contactEndpoint` / `quoteEndpoint` at another backend.
 
 ## Run it
 
 ```bash
 npm install
-npm start                 # dev server on http://localhost:4200
+npm start                 # dev server on http://localhost:4200 (pages only; see the deployment note for e-mail)
 npm run build             # production build (browser + SSR)
 npm test                  # unit tests (vitest)
 npm run serve:ssr:spuelboy-nu   # serve the SSR build from dist/
@@ -42,30 +59,23 @@ Angular falls back to client-side rendering.
 
 ## Where to edit things
 
-Everything a business user changes lives in one file:
-[`src/app/core/data/nu-products.data.ts`](src/app/core/data/nu-products.data.ts).
+All content is data; no component has to change for a content edit.
 
-- **Prices** — `pricing.amount` is `null` and `quoteOnly` is `true`, which renders the
-  "Price on request" treatment. Set an amount and `quoteOnly: false` and the page formats and shows
-  it automatically.
-- **Specifications** — grouped `label`/`value` pairs. Anything the brochure does not publish
-  (weight, article numbers, water volumes) is marked `On request` and tagged `DATA TODO` in a note.
-  The outer dimensions, the counter cut-out and the brush-pot diameter come from the manufacturer
-  dimension drawing and are mirrored by the constants at the top of
-  [`core/three/nu-model.factory.ts`](src/app/core/three/nu-model.factory.ts) — change both together.
-- **Add-ons** — `NU_ADDONS` lists the two consumable cards under the last device; the product photos
-  live in `public/addons/`. The cards are small and static — hover only zooms the picture a little.
-- **Offices** — `NU_OFFICES` holds the two footer addresses, the Indian office first (shown by default)
-  and the German manufacturer behind a pill; a contact row appears only when its field is set.
-- **Catalogue download** — `NU_CATALOGUE` points at `public/spuelboy-product-catalogue.pdf`; replace the
-  file and update the size shown next to the link.
-- **Brand marks** — the header lock-up is `public/spulboy-logo.png`, trimmed and resized from the
-  master artwork in `assets/`; its height is set in `shared/header/header.css`. The site icons
-  (`favicon.ico` at 16/32/48, `favicon-96x96.png`, `apple-touch-icon.png`) are the mascot mask on the
-  brand orange, cut from the same artwork — regenerate all three together so the tab icon matches.
-- **Hotspots** — the labelled markers on the 3D model; `position` is in metres, y-up, in model space.
-  The NU® devices stand with their deck at y ≈ 0.35 (portable) / y ≈ 0.38 (built-in); the Neptun's
-  pot rim is at y ≈ 0.33, with the pot 70 mm left of the origin so the tongue balances it.
+| File | What it holds |
+| --- | --- |
+| [`core/data/catalog.data.ts`](src/app/core/data/catalog.data.ts) | Product lines and every Shop item: copy, highlights, photos, pack sizes, videos |
+| [`core/data/nu-products.data.ts`](src/app/core/data/nu-products.data.ts) | The three 3D devices: specification, delivery contents, hotspots; offices; catalogue PDF |
+| [`core/data/brand.data.ts`](src/app/core/data/brand.data.ts) | History milestones, philosophy, India vision & mission, people |
+| [`core/data/info.data.ts`](src/app/core/data/info.data.ts) | FAQ, videos (YouTube ids), certifications |
+| [`core/data/navigation.data.ts`](src/app/core/data/navigation.data.ts) | The four menus |
+
+- **Real pictures** — put photos in `public/gallery/` and list them in an item's `gallery`. Items
+  without photos show a drawn tile marked "Photo coming soon". Photos on a white background blend
+  into the tiles; cut-outs work best.
+- **People** — add portraits (square, ≥ 600 px) to `public/people/` and set `photo`.
+- **DATA TODO** — marked in the data files: milestone years, the NU® water+ / pro Iceblue /
+  Twin-Go T details, article numbers and weights, and the team profiles.
+- **Videos** load nothing from YouTube until a visitor presses play (youtube-nocookie).
 
 ## The 3D viewer
 
@@ -74,7 +84,7 @@ Two layers, deliberately separated:
 - [`core/three/product-viewer.ts`](src/app/core/three/product-viewer.ts) — framework-free WebGL stage:
   renderer, IBL lighting from `RoomEnvironment`, `OrbitControls`, hotspot projection with an
   occlusion test, and the orientation announcements.
-- [`landing/product-viewer/`](src/app/landing/product-viewer/) — the Angular component: DOM,
+- [`shared/product-viewer/`](src/app/shared/product-viewer/) — the Angular component: DOM,
   accessibility, lifecycle. It imports three.js through a **dynamic import inside
   `afterNextRender`**, so the library never runs during SSR and lands in its own lazy chunk
   (~600 kB, loaded after the page is interactive).
@@ -148,21 +158,25 @@ exactly the same values and a forged post is refused.
 ```
 src/app/
   core/
-    data/nu-products.data.ts      # ← all content, prices, specifications, hotspots
-    models/product.model.ts       # typed contract for the above
-    services/contact.service.ts   # quote / contact submissions
+    data/                         # ← all content: catalogue, brand, info, navigation, 3D devices
+    models/                       # typed contracts for the above
+    services/                     # contact + quote submissions
     three/                        # WebGL stage + procedural geometry (NU® and Neptun factories)
-  landing/
-    landing.*                     # the single page: hero, products, cleaning process
-    product-showcase/             # one product: 3D stage + copy + dropdown panels
-    addon-cards/                  # the consumables row: hover-to-zoom cards, not links
-    product-viewer/               # Angular wrapper around the WebGL stage
+  pages/
+    home/                         # /
+    brand/                        # history, philosophy, india, people (one shared stylesheet)
+    shop/                         # overview, line, product
+    info/                         # faq, videos, certifications (one shared stylesheet)
+    contact/                      # contact page + enquiry form
   shared/
-    header/                       # logo, nav, quote CTA
-    nu-select/                    # the form's dropdown: styled list on desktop, bottom sheet on phones
-    footer/                       # contact form + manufacturer details
+    header/ footer/               # four menus with drop-downs; site footer with both offices
+    quote-dialog/                 # the site-wide "Request a quote" form
+    product-card/ product-gallery/ product-viewer/ catalog-icon/
+    page-hero/ cta-band/ video-player/ nu-select/ forms/
 
-src/shared/contact-rules.ts       # the contact rules the browser AND the server enforce
-src/server/contact-mail.ts        # SMTP config, message composition, sending
-src/server.ts                     # Express: static files, SSR, POST /api/contact
+src/shared/contact-rules.ts       # contact rules the browser AND the server enforce
+src/shared/quote-rules.ts         # quote rules the browser AND the server enforce
+src/server/contact-mail.ts        # SMTP config, enquiry e-mail, sending
+src/server/quote-mail.ts          # quote e-mail to the office + thank-you to the visitor
+src/server.ts                     # Express: static files, SSR, POST /api/contact, POST /api/quote
 ```

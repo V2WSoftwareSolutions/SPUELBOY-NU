@@ -1,256 +1,91 @@
-<footer class="footer" id="contact">
+<footer class="footer">
   <div class="page-container">
     <div class="footer__grid">
-      <!-- Contact form -->
-      <section aria-labelledby="contact-title">
-        <p class="nu-label">Contact</p>
-        <h2 class="footer__title" id="contact-title">Contact us for better pricing.</h2>
-        <p class="footer__lead">We answer within one working day.</p>
-
-        <form class="form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
-          <div class="form__row">
-            <div class="field">
-              <label for="contact-name">Name <span aria-hidden="true">*</span></label>
-              <input
-                id="contact-name"
-                class="nu-field"
-                type="text"
-                autocomplete="name"
-                maxlength="80"
-                formControlName="name"
-                (input)="sanitize('name', $event)"
-                [attr.aria-invalid]="invalid('name')"
-                [attr.aria-describedby]="invalid('name') ? 'contact-name-error' : null"
-              />
-              @if (invalid('name')) {
-                <p class="field__error" id="contact-name-error">
-                  @if (form.controls.name.hasError('name')) {
-                    Letters, spaces and hyphens only, please.
-                  } @else {
-                    Please tell us your name.
-                  }
-                </p>
-              }
-            </div>
-
-            <div class="field">
-              <label for="contact-company">Company</label>
-              <input
-                id="contact-company"
-                class="nu-field"
-                type="text"
-                autocomplete="organization"
-                maxlength="120"
-                formControlName="company"
-              />
-            </div>
-          </div>
-
-          <div class="form__row">
-            <div class="field">
-              <label for="contact-email">E-mail <span aria-hidden="true">*</span></label>
-              <input
-                id="contact-email"
-                class="nu-field"
-                type="email"
-                autocomplete="email"
-                inputmode="email"
-                maxlength="120"
-                formControlName="email"
-                [attr.aria-invalid]="invalid('email')"
-                [attr.aria-describedby]="invalid('email') ? 'contact-email-error' : null"
-              />
-              @if (invalid('email')) {
-                <p class="field__error" id="contact-email-error">
-                  Please enter a valid e-mail address, e.g. name&#64;company.com.
-                </p>
-              }
-            </div>
-
-            <div class="field">
-              <label for="contact-phone">Phone</label>
-              <input
-                id="contact-phone"
-                class="nu-field"
-                type="tel"
-                autocomplete="tel"
-                inputmode="numeric"
-                pattern="[0-9]*"
-                maxlength="10"
-                formControlName="phone"
-                (input)="sanitize('phone', $event)"
-                [attr.aria-invalid]="invalid('phone')"
-                [attr.aria-describedby]="invalid('phone') ? 'contact-phone-error' : null"
-              />
-              @if (invalid('phone')) {
-                <p class="field__error" id="contact-phone-error">A 10-digit Indian mobile number, please — digits only.</p>
-              }
-            </div>
-          </div>
-
-          <div class="field">
-            <label for="contact-interest">I am interested in</label>
-            <app-nu-select
-              inputId="contact-interest"
-              label="I am interested in"
-              formControlName="interest"
-              [options]="interests"
-            />
-          </div>
-
-          <div class="field">
-            <label for="contact-message">Message <span aria-hidden="true">*</span></label>
-            <textarea
-              id="contact-message"
-              class="nu-field"
-              rows="5"
-              maxlength="2000"
-              formControlName="message"
-              [attr.aria-invalid]="invalid('message')"
-              [attr.aria-describedby]="invalid('message') ? 'contact-message-error' : null"
-            ></textarea>
-            @if (invalid('message')) {
-              <p class="field__error" id="contact-message-error">
-                Please add a few words — at least 10 characters.
-              </p>
-            }
-          </div>
-
-          <div class="field field--consent">
-            <label class="consent">
-              <input type="checkbox" formControlName="consent" [attr.aria-invalid]="invalid('consent')" />
-              <!-- Plain text until a privacy page exists to link to. -->
-              <span>I agree that my details may be used to answer my enquiry. Privacy notice.</span>
-            </label>
-            @if (invalid('consent')) {
-              <p class="field__error">Please confirm this to continue.</p>
-            }
-          </div>
-
-          <div class="form__submit">
-            <button type="submit" class="nu-btn-primary" [disabled]="state() === 'sending'">
-              {{ state() === 'sending' ? 'Sending…' : 'Send request' }}
-            </button>
-            <a class="nu-btn-ghost" [href]="'tel:' + contactPhone.phoneHref">Call {{ contactPhone.phone }}</a>
-          </div>
-
-          <!-- Status is announced to assistive tech as soon as it changes. -->
-          <div class="form__status" role="status" aria-live="polite">
-            @if (state() === 'sent') {
-              <div class="notice notice--ok">
-                <span class="notice__badge" aria-hidden="true">
-                  <svg viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-9" /></svg>
-                </span>
-                <div class="notice__body">
-                  <p class="notice__title">Request sent</p>
-                  <p class="notice__text">Thank you for showing your interest. Our team will contact you soon.</p>
-                </div>
-                <button type="button" class="notice__close" aria-label="Dismiss this message" (click)="dismissStatus()">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17" /></svg>
-                </button>
-              </div>
-            } @else if (state() === 'error') {
-              <div class="notice notice--error">
-                <span class="notice__badge" aria-hidden="true">
-                  <svg viewBox="0 0 24 24"><path d="M12 8v5m0 3.5v.5M4.6 19h14.8a1.5 1.5 0 0 0 1.3-2.25l-7.4-12.8a1.5 1.5 0 0 0-2.6 0L3.3 16.75A1.5 1.5 0 0 0 4.6 19Z" /></svg>
-                </span>
-                <div class="notice__body">
-                  <p class="notice__title">Please check the form</p>
-                  <p class="notice__text">
-                    Your request could not be sent. Fix the highlighted fields, or call us on
-                    {{ contactPhone.phone }}.
-                  </p>
-                </div>
-                <button type="button" class="notice__close" aria-label="Dismiss this message" (click)="dismissStatus()">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17" /></svg>
-                </button>
-              </div>
-            }
-          </div>
-        </form>
-      </section>
-
-    </div>
-  </div>
-
-  <!-- The grey band: the logo, one button per device, and both offices -->
-  <div class="band">
-    <div class="page-container">
-      <div class="band__grid">
-        <a class="band__logo" href="#top" aria-label="SPÜLBOY® ORIGINAL — back to the top of the page">
+      <div class="footer__brand">
+        <a class="footer__logo" routerLink="/" aria-label="SPÜLBOY® ORIGINAL — home">
           <img src="/spulboy-logo.png" alt="SPÜLBOY ORIGINAL" width="760" height="433" loading="lazy" />
         </a>
+        <p class="footer__claim">More than cleaning glasses.</p>
+        <p class="footer__text">German manual glass washers — no electricity, cold water, a clean glass in seconds.</p>
+      </div>
 
-        <nav class="band__products" aria-label="Our products">
-          <p class="band__heading">Our products</p>
+      @for (menu of menus; track menu.id) {
+        <nav class="footer__menu" [attr.aria-label]="menu.label">
+          <p class="footer__heading">{{ menu.label }}</p>
           <ul>
-            @for (product of products; track product.id) {
-              <li><a class="nu-btn-primary band__product" [href]="'#' + product.slug">{{ product.name }}</a></li>
+            @for (link of menu.children; track link.path) {
+              <li><a [routerLink]="link.path">{{ link.label }}</a></li>
             }
           </ul>
         </nav>
+      }
+    </div>
 
-        @for (office of offices; track office.id) {
-          <address class="band__office">
-            <p class="band__heading">
-              <span class="band__flag" role="img" [attr.aria-label]="office.countryName">
-                @switch (office.country) {
-                  @case ('IN') {
-                    <svg viewBox="0 0 30 20" aria-hidden="true">
-                      <rect width="30" height="20" fill="#ff9933" />
-                      <rect y="6.67" width="30" height="6.67" fill="#fff" />
-                      <rect y="13.33" width="30" height="6.67" fill="#138808" />
-                      <circle cx="15" cy="10" r="2.6" fill="none" stroke="#000080" stroke-width="0.7" />
-                      <circle cx="15" cy="10" r="0.5" fill="#000080" />
-                    </svg>
-                  }
-                  @case ('DE') {
-                    <svg viewBox="0 0 30 20" aria-hidden="true">
-                      <rect width="30" height="6.67" fill="#000" />
-                      <rect y="6.67" width="30" height="6.67" fill="#dd0000" />
-                      <rect y="13.33" width="30" height="6.67" fill="#ffce00" />
-                    </svg>
-                  }
+    <div class="footer__offices">
+      @for (office of offices; track office.id) {
+        <address class="office">
+          <p class="office__badge">
+            <span class="office__flag" role="img" [attr.aria-label]="office.countryName">
+              @switch (office.country) {
+                @case ('IN') {
+                  <svg viewBox="0 0 30 20" aria-hidden="true">
+                    <rect width="30" height="20" fill="#ff9933" />
+                    <rect y="6.67" width="30" height="6.67" fill="#fff" />
+                    <rect y="13.33" width="30" height="6.67" fill="#138808" />
+                    <circle cx="15" cy="10" r="2.6" fill="none" stroke="#000080" stroke-width="0.7" />
+                    <circle cx="15" cy="10" r="0.5" fill="#000080" />
+                  </svg>
                 }
-              </span>
-              {{ office.badge }}
-            </p>
-            <p class="band__office-name">{{ office.name }}</p>
-            @for (line of office.lines; track line) {
-              <span>{{ line }}</span>
-            }
+                @case ('DE') {
+                  <svg viewBox="0 0 30 20" aria-hidden="true">
+                    <rect width="30" height="6.67" fill="#000" />
+                    <rect y="6.67" width="30" height="6.67" fill="#dd0000" />
+                    <rect y="13.33" width="30" height="6.67" fill="#ffce00" />
+                  </svg>
+                }
+              }
+            </span>
+            {{ office.badge }}
+          </p>
+          <p class="office__name">{{ office.name }}</p>
+          <p class="office__lines">{{ office.lines.join(' ') }}</p>
+          <ul class="office__links">
             @if (office.links?.length) {
-              <ul class="band__links">
-                @for (link of office.links; track link.href) {
-                  <li>
-                    <a
-                      [class]="'band__link band__link--' + link.kind"
-                      [href]="link.href"
-                      [attr.target]="link.kind === 'whatsapp' ? '_blank' : null"
-                      [attr.rel]="link.kind === 'whatsapp' ? 'noopener' : null"
-                      [attr.aria-label]="(link.kind === 'whatsapp' ? 'WhatsApp ' : 'E-mail ') + link.label"
-                    >
-                      @if (link.kind === 'whatsapp') {
-                        <svg viewBox="0 0 24 24" aria-hidden="true">
-                          <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1-.2-.1-1-.4-2-1.2-.7-.7-1.2-1.5-1.4-1.7-.1-.2 0-.4.1-.5l.4-.4.2-.4c.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.1s.9 2.5 1 2.6c.1.2 1.8 2.7 4.3 3.8.6.3 1.1.4 1.4.5.6.2 1.2.2 1.6.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.2-.2-.3-.4-.4Z" />
-                        </svg>
-                      } @else {
-                        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg>
-                      }
-                      <span>{{ link.label }}</span>
-                    </a>
-                  </li>
-                }
-              </ul>
+              @for (link of office.links; track link.href) {
+                <li>
+                  <a
+                    [href]="link.href"
+                    [attr.target]="link.kind === 'whatsapp' ? '_blank' : null"
+                    [attr.rel]="link.kind === 'whatsapp' ? 'noopener' : null"
+                    [attr.aria-label]="(link.kind === 'whatsapp' ? 'WhatsApp ' : 'E-mail ') + link.label"
+                  >
+                    @if (link.kind === 'whatsapp') {
+                      <svg viewBox="0 0 24 24" aria-hidden="true" class="ico ico--wa">
+                        <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.2-.6.8-.8 1-.1.2-.3.2-.5.1-.2-.1-1-.4-2-1.2-.7-.7-1.2-1.5-1.4-1.7-.1-.2 0-.4.1-.5l.4-.4.2-.4c.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.1s.9 2.5 1 2.6c.1.2 1.8 2.7 4.3 3.8.6.3 1.1.4 1.4.5.6.2 1.2.2 1.6.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.2-.2-.3-.4-.4Z" />
+                      </svg>
+                    } @else {
+                      <svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg>
+                    }
+                    <span>{{ link.label }}</span>
+                  </a>
+                </li>
+              }
+            } @else {
+              @if (office.phone) {
+                <li><a [href]="'tel:' + office.phoneHref">{{ office.phone }}</a></li>
+              }
+              @if (office.website) {
+                <li><a [href]="office.websiteHref" target="_blank" rel="noopener">{{ office.website }}</a></li>
+              }
             }
-          </address>
-        }
-      </div>
+          </ul>
+        </address>
+      }
+    </div>
 
-      <div class="footer__bottom">
-        <p>© {{ year }} {{ company.name }} · SPÜLBOY® and NU® are registered trademarks.</p>
-        <p>DIN EN ISO 9001:2015 · DIN 6653-3 · 100% made in Germany</p>
-      </div>
+    <div class="footer__bottom">
+      <p>© {{ year }} SPÜLBOY® India · {{ company.name }}. SPÜLBOY® and NU® are registered trademarks.</p>
+      <p>DIN EN ISO 9001:2015 · DIN 6653-3 · 100% made in Germany</p>
     </div>
   </div>
 </footer>

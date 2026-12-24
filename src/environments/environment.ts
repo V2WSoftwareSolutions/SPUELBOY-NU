@@ -9,4 +9,6 @@
 export const environment = {
   production: false,
   contactEndpoint: '/api/contact',
+  /** The "Request a quote" form on every product; same rules as contactEndpoint. */
+  quoteEndpoint: '/api/quote',
 };

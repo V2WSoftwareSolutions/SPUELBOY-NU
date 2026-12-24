@@ -1,0 +1,21 @@
+<section class="cta" aria-labelledby="cta-title">
+  <div class="page-container">
+    <div class="cta__panel">
+      <div class="cta__copy">
+        <p class="cta__eyebrow">SPÜLBOY® India</p>
+        <h2 class="cta__title" id="cta-title">{{ title() }}</h2>
+        <p class="cta__text">{{ text() }}</p>
+      </div>
+      <div class="cta__actions">
+        <button type="button" class="nu-btn-dark nu-btn-lg" (click)="requestQuote()">Request a quote</button>
+        @if (whatsapp) {
+          <a class="cta__ghost nu-btn-lg" [href]="whatsapp" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z" /></svg>
+            WhatsApp us
+          </a>
+        }
+        <a class="cta__link" routerLink="/contact">or visit the contact page</a>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,43 @@
+<div class="gallery">
+  <figure class="gallery__main">
+    @if (current(); as image) {
+      <img
+        [src]="image.src"
+        [alt]="image.alt"
+        [width]="image.width"
+        [height]="image.height"
+        [class.cover]="image.fit === 'cover'"
+        decoding="async"
+      />
+      @if (image.caption) {
+        <figcaption>{{ image.caption }}</figcaption>
+      }
+    } @else {
+      <app-catalog-icon [icon]="icon()" [alt]="productName()" label="Photos coming soon" />
+    }
+  </figure>
+
+  @if (images().length > 1) {
+    <div
+      class="gallery__thumbs"
+      role="group"
+      [attr.aria-label]="'Pictures of the ' + productName()"
+      (keydown.arrowRight)="step(1, $event)"
+      (keydown.arrowLeft)="step(-1, $event)"
+    >
+      @for (image of images(); track image.src; let i = $index) {
+        <button
+          type="button"
+          class="thumb"
+          [class.thumb--active]="i === index()"
+          [attr.aria-pressed]="i === index()"
+          [attr.aria-label]="'Picture ' + (i + 1) + ' of ' + images().length + (image.caption ? ': ' + image.caption : '')"
+          [tabindex]="i === index() ? 0 : -1"
+          (click)="select(i)"
+        >
+          <img [src]="image.src" alt="" loading="lazy" decoding="async" />
+        </button>
+      }
+    </div>
+  }
+</div>

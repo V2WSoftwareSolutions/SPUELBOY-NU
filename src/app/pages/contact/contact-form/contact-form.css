@@ -1,0 +1,197 @@
+:host {
+  display: block;
+}
+
+/* --------------------------------------------------------------------- form */
+
+.form {
+  margin-top: 2rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.form__row {
+  display: grid;
+  gap: 1rem;
+}
+
+@media (min-width: 640px) {
+  .form__row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* min-width: 0 lets a grid column shrink below its content — without it a
+   native select, whose intrinsic width is its longest option, pushes a phone
+   layout wider than the screen. */
+.field {
+  display: grid;
+  align-content: start;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.field .nu-field {
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* iOS zooms the page into any field set below 16px; on phones the fields
+   simply use that size. */
+@media (max-width: 639px) {
+  .field .nu-field {
+    font-size: 1rem;
+  }
+}
+
+.field label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-nu-body);
+}
+
+.field__error {
+  font-size: 0.8125rem;
+  color: var(--color-nu-alert);
+}
+
+.consent {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  font-size: 0.8125rem;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--color-nu-muted);
+}
+
+.consent input {
+  margin-top: 0.2rem;
+  width: 1rem;
+  height: 1rem;
+  accent-color: var(--color-nu-orange);
+}
+
+.form__submit {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.form__status:empty {
+  display: none;
+}
+
+/* ------------------------------------------------------------------ notice */
+
+/* One card for both outcomes: a round icon badge, a title with one line under
+   it, and a dismiss button. Colour is the only thing that changes. */
+.notice {
+  --notice-tone: var(--color-nu-leaf);
+  --notice-ink: #4c7314;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+  padding: 1rem 1rem 1rem 1.1rem;
+  border: 1px solid color-mix(in srgb, var(--notice-tone) 45%, transparent);
+  border-left: 4px solid var(--notice-tone);
+  border-radius: 1rem;
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--notice-tone) 14%, var(--color-nu-paper)),
+    color-mix(in srgb, var(--notice-tone) 5%, var(--color-nu-paper))
+  );
+  box-shadow: 0 8px 24px rgba(20, 24, 28, 0.06);
+  animation: notice-in 0.3s ease both;
+}
+
+.notice--error {
+  --notice-tone: var(--color-nu-alert);
+  --notice-ink: var(--color-nu-alert);
+}
+
+.notice__badge {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--notice-tone) 20%, var(--color-nu-paper));
+  color: var(--notice-ink);
+}
+
+.notice__badge svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.notice__body {
+  flex: 1;
+  min-width: 0;
+  padding-top: 0.15rem;
+}
+
+.notice__title {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--color-nu-heading);
+}
+
+.notice__text {
+  margin-top: 0.2rem;
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--color-nu-body);
+}
+
+.notice__close {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  margin: -0.15rem -0.25rem 0 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-nu-muted);
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.notice__close:hover {
+  background: color-mix(in srgb, var(--notice-tone) 18%, transparent);
+  color: var(--color-nu-heading);
+}
+
+.notice__close svg {
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+@keyframes notice-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .notice {
+    animation: none;
+  }
+}
+

@@ -11,6 +11,8 @@ import { join } from 'node:path';
 
 import { buildReference, validateContactRequest } from './shared/contact-rules';
 import { buildContactMail, readSmtpConfig, sendContactMail } from './server/contact-mail';
+import { buildQuoteReference, isSpam, validateQuoteRequest } from './shared/quote-rules';
+import { buildQuoteMail, buildQuoteThankYouMail } from './server/quote-mail';
 
 const browserDistFolder = join(import.meta.dirname, '../browser');
 
@@ -76,6 +78,59 @@ app.post('/api/contact', express.json({ limit: '32kb' }), async (req, res) => {
     console.error(`[contact] ${reference} could not be sent:`, error);
     res.status(502).json({ error: 'The enquiry could not be delivered. Please call us instead.' });
   }
+});
+
+/**
+ * The "Request a quote" form on every product posts here. The full request
+ * goes to the India office mailbox, and the visitor gets a thank-you e-mail.
+ *
+ * Spam: the form carries a hidden honeypot field people never see; a request
+ * with a value in it is answered as if it had worked and then dropped, so a
+ * bot learns nothing. The same per-IP limit as /api/contact applies.
+ */
+app.post('/api/quote', express.json({ limit: '32kb' }), async (req, res) => {
+  if (rateLimited(req.ip ?? 'unknown')) {
+    res.status(429).json({ error: 'Too many requests. Please try again later, or call us.' });
+    return;
+  }
+
+  if (isSpam(req.body)) {
+    console.warn('[quote] honeypot filled — request dropped');
+    res.status(200).json({ reference: buildQuoteReference() });
+    return;
+  }
+
+  const validation = validateQuoteRequest(req.body);
+  if (!validation.ok) {
+    res.status(400).json({ error: 'The quote request is incomplete.', details: validation.errors });
+    return;
+  }
+
+  const smtp = readSmtpConfig(process.env);
+  if (!smtp.ok) {
+    console.error('[quote] SMTP is not configured; missing:', smtp.missing.join(', '));
+    res.status(503).json({ error: 'E-mail delivery is not configured on this server.' });
+    return;
+  }
+
+  const reference = buildQuoteReference();
+  try {
+    await sendContactMail(buildQuoteMail(validation.value, smtp.config, reference), smtp.config);
+    console.log(`[quote] ${reference} sent to ${smtp.config.to}`);
+  } catch (error) {
+    console.error(`[quote] ${reference} could not be sent:`, error);
+    res.status(502).json({ error: 'The quote request could not be delivered. Please call us instead.' });
+    return;
+  }
+
+  // The office has the request; a failed thank-you must not tell the visitor it failed.
+  try {
+    await sendContactMail(buildQuoteThankYouMail(validation.value, smtp.config, reference), smtp.config);
+  } catch (error) {
+    console.error(`[quote] ${reference} thank-you e-mail could not be sent:`, error);
+  }
+
+  res.status(200).json({ reference });
 });
 
 /**

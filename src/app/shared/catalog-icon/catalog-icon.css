@@ -1,0 +1,56 @@
+:host {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  background:
+    radial-gradient(60% 55% at 50% 45%, var(--color-nu-paper), transparent 75%),
+    linear-gradient(160deg, var(--color-nu-orange-soft), var(--color-nu-mist));
+}
+
+.art {
+  width: min(62%, 11rem);
+  height: auto;
+  overflow: visible;
+}
+
+.shadow { fill: rgba(20, 24, 28, 0.08); }
+.body { fill: #5f6973; }
+.lid { fill: #7b858f; }
+.lid--dark { fill: var(--color-nu-ink); }
+.hole { fill: var(--color-nu-ink); }
+.label { fill: var(--color-nu-leaf); }
+.tab { fill: #fff; stroke: #c6cdd3; stroke-width: 2; }
+.heap { fill: #f4f5f6; stroke: #d5dade; stroke-width: 1.5; }
+.accent-fill { fill: var(--color-nu-orange); }
+.accent,
+.stroke,
+.bristle path,
+.bristle,
+.hose,
+.ring {
+  fill: none;
+  stroke-linecap: round;
+}
+.accent { stroke: var(--color-nu-orange); stroke-width: 4; }
+.stroke { stroke: var(--color-nu-orange); stroke-width: 3; }
+.bristle,
+.bristle path { stroke: var(--color-nu-ink); stroke-width: 3.5; }
+.hose { stroke: #5f6973; stroke-width: 7; }
+.ring { stroke: #7b858f; stroke-width: 9; }
+
+.note {
+  position: absolute;
+  bottom: 0.75rem;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.85);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--color-nu-muted);
+  white-space: nowrap;
+}

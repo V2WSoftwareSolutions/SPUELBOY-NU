@@ -1,0 +1,229 @@
+@if (item(); as item) {
+  <div class="crumb-bar">
+    <nav class="page-container" aria-label="Breadcrumb">
+      <ol class="crumbs">
+        <li><a routerLink="/">Home</a></li>
+        <li><a routerLink="/shop">Shop</a></li>
+        <li><a [routerLink]="'/shop/' + item.line">{{ lineInfo()?.name }}</a></li>
+        <li><span aria-current="page">{{ item.name }}</span></li>
+      </ol>
+    </nav>
+  </div>
+
+  <section class="product">
+    <div class="page-container product__grid">
+      <!-- Media: 3D view or real pictures -->
+      <div class="media">
+        @if (device(); as device) {
+          <div class="media__switch" role="tablist" aria-label="How to view the product">
+            <button
+              type="button"
+              role="tab"
+              class="media__tab"
+              id="tab-3d"
+              aria-controls="panel-media"
+              [attr.aria-selected]="view() === '3d'"
+              (click)="view.set('3d')"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Zm0 0v18m8-13.5-8 4.5-8-4.5" /></svg>
+              3D view
+            </button>
+            <button
+              type="button"
+              role="tab"
+              class="media__tab"
+              id="tab-photos"
+              aria-controls="panel-media"
+              [attr.aria-selected]="view() === 'photos'"
+              (click)="view.set('photos')"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><circle cx="9" cy="10" r="1.6" /><path d="m4 18 5.5-5.5L14 17l2.5-2.5L21 19" /></svg>
+              Real pictures
+              @if (item.gallery.length) {
+                <span class="media__count">{{ item.gallery.length }}</span>
+              }
+            </button>
+          </div>
+          <div id="panel-media" role="tabpanel" [attr.aria-labelledby]="view() === '3d' ? 'tab-3d' : 'tab-photos'">
+            @if (view() === '3d') {
+              <app-product-viewer [config]="device.viewer" [productName]="item.name" />
+            } @else {
+              <app-product-gallery [images]="item.gallery" [icon]="item.icon" [productName]="item.name" />
+            }
+          </div>
+        } @else {
+          <app-product-gallery [images]="item.gallery" [icon]="item.icon" [productName]="item.name" />
+        }
+      </div>
+
+      <!-- Copy and actions -->
+      <div class="info">
+        <p class="nu-label">{{ item.eyebrow }}</p>
+        <h1 class="info__title">{{ item.name }}</h1>
+        <p class="info__tagline">{{ item.tagline }}</p>
+        <p class="info__summary">{{ item.summary }}</p>
+
+        <ul class="check-list info__highlights">
+          @for (highlight of item.highlights; track highlight) {
+            <li>{{ highlight }}</li>
+          }
+        </ul>
+
+        @if (item.pack) {
+          <p class="info__pack"><span>Pack</span> {{ item.pack }}</p>
+        }
+
+        <div class="price">
+          <div>
+            <p class="price__amount">Price on request</p>
+            <p class="price__note">Your quote in INR, for your city — usually within one working day.</p>
+          </div>
+          <div class="price__actions">
+            <button type="button" class="nu-btn-primary nu-btn-lg" (click)="requestQuote()">Request a quote</button>
+            @if (whatsapp) {
+              <a class="nu-btn-ghost nu-btn-lg" [href]="whatsapp" target="_blank" rel="noopener">WhatsApp</a>
+            }
+            <a
+              class="nu-btn-ghost nu-btn-lg"
+              [href]="catalogue.href"
+              [attr.download]="catalogue.fileName"
+              type="application/pdf"
+              [attr.aria-label]="'Download the ' + catalogue.label + ' (PDF)'"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0 4-4m-4 4-4-4M5 19h14" /></svg>
+              Catalogue
+            </a>
+          </div>
+        </div>
+
+        <ul class="trust">
+          <li>DIN 6653-3 certified</li>
+          <li>Made in Germany</li>
+          <li>2-year manufacturer warranty</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Specification and delivery contents -->
+  @if (specGroups().length || included().length) {
+    <section class="section section--tint" aria-label="Product details">
+      <div class="page-container details">
+        @if (specGroups().length) {
+          <div class="panel">
+            <h2>
+              <button
+                type="button"
+                class="panel__trigger"
+                [attr.aria-expanded]="openPanel() === 'specs'"
+                aria-controls="panel-specs"
+                (click)="togglePanel('specs')"
+              >
+                <span>Specification</span>
+                <span class="panel__meta">Technical data &amp; certification</span>
+                <svg class="panel__chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+              </button>
+            </h2>
+            <div class="panel__body" id="panel-specs" [hidden]="openPanel() !== 'specs'">
+              <div class="spec-groups">
+                @for (group of specGroups(); track group.title) {
+                  <div class="spec-group">
+                    <h3 class="spec-group__title">{{ group.title }}</h3>
+                    <dl class="spec-list">
+                      @for (row of group.items; track row.label) {
+                        <div class="spec-list__row">
+                          <dt>{{ row.label }}</dt>
+                          <dd>
+                            {{ row.value }}
+                            @if (row.note && !row.note.startsWith('DATA TODO')) {
+                              <span class="spec-list__note">{{ row.note }}</span>
+                            }
+                          </dd>
+                        </div>
+                      }
+                    </dl>
+                  </div>
+                }
+              </div>
+            </div>
+          </div>
+        }
+
+        @if (included().length) {
+          <div class="panel">
+            <h2>
+              <button
+                type="button"
+                class="panel__trigger"
+                [attr.aria-expanded]="openPanel() === 'included'"
+                aria-controls="panel-included"
+                (click)="togglePanel('included')"
+              >
+                <span>What is included</span>
+                <span class="panel__meta">Delivery contents</span>
+                <svg class="panel__chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+              </button>
+            </h2>
+            <div class="panel__body" id="panel-included" [hidden]="openPanel() !== 'included'">
+              <ul class="check-list">
+                @for (entry of included(); track entry) {
+                  <li>{{ entry }}</li>
+                }
+              </ul>
+            </div>
+          </div>
+        }
+      </div>
+    </section>
+  }
+
+  <!-- Videos -->
+  @if (videos().length) {
+    <section class="section" aria-labelledby="videos-title">
+      <div class="page-container">
+        <div class="section-head">
+          <p class="nu-label">Product &amp; video</p>
+          <h2 class="section-title" id="videos-title">See it in action</h2>
+        </div>
+        <ul class="grid-auto" style="--min: 320px">
+          @for (video of videos(); track video!.id) {
+            <li class="video">
+              <app-video-player [videoId]="video!.id" [title]="video!.title" />
+              <p class="video__title">{{ video!.title }}</p>
+              <p class="video__text">{{ video!.text }}</p>
+            </li>
+          }
+        </ul>
+      </div>
+    </section>
+  }
+
+  <!-- More from the line -->
+  @if (related().length) {
+    <section class="section" [class.section--tint]="videos().length" aria-labelledby="related-title">
+      <div class="page-container">
+        <div class="section-head">
+          <p class="nu-label">{{ lineInfo()?.name }}</p>
+          <h2 class="section-title" id="related-title">You may also need</h2>
+        </div>
+        <ul class="grid-auto" style="--min: 240px">
+          @for (other of related(); track other.slug) {
+            <li><app-product-card [item]="other" /></li>
+          }
+        </ul>
+      </div>
+    </section>
+  }
+
+  <app-cta-band />
+} @else {
+  <app-page-hero
+    eyebrow="Shop"
+    title="Product not found"
+    lead="This product is not (or no longer) in our range. Have a look at the full range, or ask us — we can usually help."
+    [crumbs]="[{ label: 'Shop', path: '/shop' }, { label: 'Not found' }]"
+  >
+    <a class="nu-btn-primary" routerLink="/shop">Back to the shop</a>
+    <a class="nu-btn-ghost" routerLink="/contact">Contact us</a>
+  </app-page-hero>
+}

@@ -1,0 +1,47 @@
+<app-page-hero
+  eyebrow="Philosophy"
+  [title]="intro.title"
+  [lead]="intro.lead"
+  [crumbs]="[{ label: 'Brand', path: '/brand/history' }, { label: 'Philosophy' }]"
+/>
+
+<section class="section" aria-labelledby="pillars-title">
+  <div class="page-container">
+    <div class="section-head">
+      <p class="nu-label">What the brand stands for</p>
+      <h2 class="section-title" id="pillars-title">Hygiene, quality and saving resources</h2>
+    </div>
+    <ul class="pillars">
+      @for (pillar of pillars; track pillar.id; let i = $index) {
+        <li class="pillar">
+          <span class="pillar__index" aria-hidden="true">0{{ i + 1 }}</span>
+          <span class="pillar__label">{{ pillar.label }}</span>
+          <h3 class="pillar__title">{{ pillar.title }}</h3>
+          <p class="pillar__text">{{ pillar.text }}</p>
+        </li>
+      }
+    </ul>
+  </div>
+</section>
+
+<section class="section section--tint">
+  <div class="page-container split">
+    <blockquote class="quote">
+      <p class="quote__text">Clean must <em>never</em> come at the cost of the environment.</p>
+      <p class="quote__by">— The SPÜLBOY® principle</p>
+    </blockquote>
+    <div>
+      <p class="nu-label">Think new. Clean green!</p>
+      <h2 class="section-title">Less power, less water, less waste</h2>
+      <ul class="check-list" style="margin-top: 1.25rem">
+        <li>No electricity at all — tap pressure does the work</li>
+        <li>Very low fresh-water use per glass</li>
+        <li>Biodegradable glass washing tabs</li>
+        <li>Grade-A, fully recyclable plastics</li>
+        <li>Modular build: every part available as a spare</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<app-cta-band />

@@ -1,0 +1,52 @@
+<app-page-hero
+  eyebrow="FAQ"
+  title="Questions & answers"
+  lead="Everything about using, installing, caring for and ordering a SPÜLBOY® in India. Can’t find your question? Call or WhatsApp us."
+  [crumbs]="[{ label: 'Info', path: '/info/faq' }, { label: 'FAQ' }]"
+/>
+
+<section class="section">
+  <div class="page-container faq">
+    <nav class="faq__nav" aria-label="FAQ topics">
+      <ul>
+        @for (group of groups; track group.id) {
+          <li><a [href]="'/info/faq#' + group.id">{{ group.title }}</a></li>
+        }
+      </ul>
+    </nav>
+
+    <div>
+      @for (group of groups; track group.id) {
+        <section class="faq__group" [id]="group.id" [attr.aria-labelledby]="group.id + '-title'">
+          <h2 class="faq__title" [id]="group.id + '-title'">{{ group.title }}</h2>
+          @for (item of group.items; track item.q; let first = $first) {
+            <details class="qa" [open]="first">
+              <summary>{{ item.q }}</summary>
+              <p>{{ item.a }}</p>
+            </details>
+          }
+        </section>
+      }
+    </div>
+  </div>
+</section>
+
+<section class="section section--tint" aria-labelledby="steps-title">
+  <div class="page-container">
+    <div class="section-head">
+      <p class="nu-label">The routine</p>
+      <h2 class="section-title" id="steps-title">Washing a glass, step by step</h2>
+    </div>
+    <ol class="steps">
+      @for (step of steps; track step.step) {
+        <li class="step">
+          <span class="step__number" aria-hidden="true">{{ step.step }}</span>
+          <span class="step__phase">{{ step.phase }}</span>
+          <p class="step__text">{{ step.text }}</p>
+        </li>
+      }
+    </ol>
+  </div>
+</section>
+
+<app-cta-band title="Still have a question?" text="Our team in Bengaluru answers within one working day — by phone, WhatsApp or e-mail." />

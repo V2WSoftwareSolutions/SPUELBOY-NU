@@ -1,0 +1,91 @@
+:host {
+  display: block;
+}
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(2rem, 4.5vw, 3.5rem) clamp(2rem, 4vw, 3rem);
+  border-bottom: 1px solid var(--color-nu-hairline);
+  background:
+    radial-gradient(60% 80% at 8% 0%, color-mix(in srgb, var(--color-nu-orange) 11%, transparent), transparent 65%),
+    radial-gradient(50% 70% at 95% 10%, color-mix(in srgb, var(--color-nu-sky) 20%, transparent), transparent 60%),
+    var(--color-nu-paper);
+}
+
+/* The mascot's orange disc, cropped off the right edge as a brand watermark. */
+.hero::after {
+  content: '';
+  position: absolute;
+  right: -7rem;
+  top: 50%;
+  width: 20rem;
+  height: 20rem;
+  border-radius: 50%;
+  border: 2.5rem solid color-mix(in srgb, var(--color-nu-orange) 9%, transparent);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.hero__inner {
+  position: relative;
+  z-index: 1;
+}
+
+.crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.5rem;
+  margin-bottom: 1.25rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-nu-muted);
+}
+
+.crumbs li + li::before {
+  content: '/';
+  margin-right: 0.5rem;
+  color: var(--color-nu-hairline);
+}
+
+.crumbs a {
+  color: var(--color-nu-muted);
+  text-decoration: none;
+}
+
+.crumbs a:hover {
+  color: var(--color-nu-orange-deep);
+}
+
+.crumbs [aria-current] {
+  color: var(--color-nu-orange-deep);
+}
+
+.hero__title {
+  margin-top: 0.5rem;
+  max-width: 22ch;
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 5vw, 3.6rem);
+  font-weight: 600;
+  line-height: 1.04;
+  text-transform: uppercase;
+  color: var(--color-nu-orange);
+  text-wrap: balance;
+}
+
+.hero__lead {
+  margin-top: 1rem;
+  max-width: 62ch;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: var(--color-nu-body);
+}
+
+.hero__actions:not(:empty) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}

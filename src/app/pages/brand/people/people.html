@@ -1,0 +1,36 @@
+<app-page-hero
+  eyebrow="People"
+  title="The team behind SPÜLBOY® India"
+  lead="German engineering, served by a local team. Meet the people who advise you, deliver your order and stand behind every device."
+  [crumbs]="[{ label: 'Brand', path: '/brand/history' }, { label: 'People' }]"
+/>
+
+<section class="section">
+  <div class="page-container">
+    <ul class="grid-auto" style="--min: 260px">
+      @for (person of people; track person.name) {
+        <li>
+          <article class="person">
+            <div class="person__photo">
+              @if (person.photo) {
+                <img [src]="person.photo" [alt]="'Portrait of ' + person.name" loading="lazy" width="600" height="600" />
+              } @else {
+                <span class="person__initials" aria-hidden="true">{{ initials(person.name) }}</span>
+              }
+            </div>
+            <div class="person__body">
+              <h2 class="person__name">{{ person.name }}</h2>
+              <p class="person__role">{{ person.role }}</p>
+              <p class="person__bio">{{ person.bio }}</p>
+              @if (person.phone) {
+                <a class="text-link person__phone" [href]="'tel:' + person.phoneHref">{{ person.phone }}</a>
+              }
+            </div>
+          </article>
+        </li>
+      }
+    </ul>
+  </div>
+</section>
+
+<app-cta-band title="Want to join the team or become a dealer?" text="We are building our network across India. Tell us about yourself and we’ll be in touch." />

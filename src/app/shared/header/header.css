@@ -6,7 +6,7 @@
 }
 
 .header {
-  background: rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.94);
   backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--color-nu-hairline);
 }
@@ -18,26 +18,15 @@
   height: 5rem;
 }
 
-/* ---------------------------------------------------------------------- logo */
-
 .logo {
   flex: none;
   display: block;
+  font-size: 1.15rem;
+  font-weight: 900;
+  color: var(--color-nu-heading);
   text-decoration: none;
 }
 
-/* The artwork sets its own width; only the height is ours to control.
-   If the file is ever missing the alt text stands in as a plain wordmark
-   rather than a broken-image icon. */
-.logo {
-  font-size: 1.15rem;
-  font-weight: 900;
-  letter-spacing: -0.01em;
-  color: var(--color-nu-heading);
-}
-
-/* The lock-up carries the header: it fills all but a tenth of the bar's
-   height, top and bottom. The artwork sets its own width from there. */
 .logo img {
   display: block;
   height: 3.75rem;
@@ -45,68 +34,161 @@
 }
 
 @media (max-width: 400px) {
-  .logo img {
-    height: 3.1rem;
-  }
+  .logo img { height: 3.1rem; }
 }
 
-/* ---------------------------------------------------------------- navigation */
+/* ---------------------------------------------------------------- desktop */
 
 .nav {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
   margin-left: auto;
 }
 
-.nav ul {
+.nav__list {
   display: flex;
   align-items: center;
   gap: 0.25rem;
 }
 
-.nav a {
-  display: block;
-  padding: 0.55rem 0.9rem;
+.nav__item {
+  position: relative;
+}
+
+.nav__top {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.55rem 0.95rem;
+  border: 0;
   border-radius: 999px;
-  font-size: 0.9375rem;
-  font-weight: 600;
+  background: none;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: var(--color-nu-body);
   text-decoration: none;
   white-space: nowrap;
+  cursor: pointer;
   transition: color 0.2s ease, background 0.2s ease;
 }
 
-.nav a:hover {
+.nav__top:hover,
+.nav__item--open .nav__top {
   color: var(--color-nu-orange-deep);
   background: var(--color-nu-orange-soft);
+}
+
+.nav__item--active > .nav__top {
+  color: var(--color-nu-orange);
+}
+
+.nav__chevron {
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.2s ease;
+}
+
+.nav__item--open .nav__chevron {
+  transform: rotate(180deg);
+}
+
+.dropdown {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  z-index: 10;
+  display: none;
+  min-width: 18.5rem;
+  padding-top: 0.6rem;
+  transform: translateX(-50%);
+}
+
+.nav__item--open .dropdown {
+  display: block;
+  animation: drop 0.18s ease;
+}
+
+@keyframes drop {
+  from { opacity: 0; transform: translate(-50%, -4px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+.dropdown ul {
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.5rem;
+  border-radius: 1rem;
+  border: 1px solid var(--color-nu-hairline);
+  border-top: 3px solid var(--color-nu-orange);
+  background: var(--color-nu-paper);
+  box-shadow: 0 22px 44px rgba(20, 24, 28, 0.14);
+}
+
+.dropdown__link {
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.7rem 0.85rem;
+  border-radius: 0.7rem;
+  text-decoration: none;
+  transition: background 0.15s ease;
+}
+
+.dropdown__link:hover,
+.dropdown__link--active {
+  background: var(--color-nu-shell);
+}
+
+.dropdown__label {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--color-nu-heading);
+}
+
+.dropdown__link--active .dropdown__label,
+.dropdown__link:hover .dropdown__label {
+  color: var(--color-nu-orange-deep);
+}
+
+.dropdown__hint {
+  font-size: 0.8125rem;
+  color: var(--color-nu-muted);
+}
+
+.nav__cta {
+  flex: none;
 }
 
 .header__burger {
   display: none;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .nav__item--open .dropdown { animation: none; }
+}
+
 /* ------------------------------------------------------- tablet and mobile */
 
 @media (max-width: 1023px) {
-  .header__inner {
-    gap: 1rem;
-  }
-
   .header__burger {
     display: grid;
     place-items: center;
     margin-left: auto;
-    width: 2.5rem;
-    height: 2.5rem;
+    width: 2.75rem;
+    height: 2.75rem;
     border-radius: 999px;
     border: 1px solid var(--color-nu-hairline);
     background: var(--color-nu-paper);
     color: var(--color-nu-heading);
     cursor: pointer;
-    transition: border-color 0.2s ease, color 0.2s ease;
-  }
-
-  .header__burger:hover {
-    border-color: var(--color-nu-orange);
-    color: var(--color-nu-orange);
   }
 
   .header__burger svg {
@@ -123,27 +205,69 @@
     left: 0;
     right: 0;
     top: 100%;
-    margin-left: 0;
     display: none;
-    padding: 0.75rem 1rem 1.25rem;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+    margin: 0;
+    max-height: calc(100dvh - 5rem);
+    overflow-y: auto;
+    padding: 0.75rem 1rem 1.5rem;
     background: var(--color-nu-paper);
     border-bottom: 1px solid var(--color-nu-hairline);
-    box-shadow: 0 18px 32px rgba(20, 24, 28, 0.1);
+    box-shadow: 0 18px 32px rgba(20, 24, 28, 0.12);
   }
 
   .nav--open {
-    display: block;
+    display: flex;
   }
 
-  .nav ul {
+  .nav__list {
     flex-direction: column;
     align-items: stretch;
-    gap: 0.15rem;
+    gap: 0;
   }
 
-  .nav a {
-    padding: 0.75rem 0.85rem;
-    font-size: 1rem;
-    border-radius: 0.75rem;
+  .nav__item + .nav__item {
+    border-top: 1px solid var(--color-nu-mist);
+  }
+
+  .nav__top {
+    justify-content: space-between;
+    width: 100%;
+    padding: 1rem 0.5rem;
+    border-radius: 0.5rem;
+    font-size: 0.9375rem;
+  }
+
+  .nav__top:hover,
+  .nav__item--open .nav__top {
+    background: none;
+  }
+
+  .dropdown {
+    position: static;
+    min-width: 0;
+    padding: 0 0 0.75rem;
+    transform: none;
+    animation: none !important;
+  }
+
+  .dropdown ul {
+    padding: 0.25rem;
+    border: 0;
+    border-radius: 0.85rem;
+    background: var(--color-nu-shell);
+    box-shadow: none;
+  }
+
+  .dropdown__link:hover,
+  .dropdown__link--active {
+    background: var(--color-nu-paper);
+  }
+
+  .nav__cta {
+    width: 100%;
+    padding-block: 0.85rem;
   }
 }
