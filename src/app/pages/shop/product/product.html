@@ -80,8 +80,11 @@
           </div>
           <div class="price__actions">
             <button type="button" class="nu-btn-primary nu-btn-lg" (click)="requestQuote()">Request a quote</button>
-            @if (whatsapp) {
-              <a class="nu-btn-ghost nu-btn-lg" [href]="whatsapp" target="_blank" rel="noopener">WhatsApp</a>
+            @if (whatsapp(); as whatsapp) {
+              <a class="nu-btn-ghost nu-btn-lg" [href]="whatsapp" target="_blank" rel="noopener" [attr.aria-label]="'Ask about the ' + item.name + ' on WhatsApp'">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z" /></svg>
+                WhatsApp
+              </a>
             }
             <a
               class="nu-btn-ghost nu-btn-lg"

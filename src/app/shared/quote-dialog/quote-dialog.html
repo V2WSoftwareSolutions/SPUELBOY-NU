@@ -12,6 +12,8 @@
         <h2 class="panel__title" id="quote-title">
           @if (state() === 'sent') {
             Thank you!
+          } @else if (state() === 'whatsapp') {
+            Almost done
           } @else if (productName()) {
             {{ productName() }}
           } @else {
@@ -37,16 +39,26 @@
         <p class="done__note">A confirmation is on its way to {{ sentTo() }}.</p>
         <div class="done__actions">
           <button type="button" class="nu-btn-primary" (click)="close()">Continue browsing</button>
-          @if (whatsapp) {
-            <a class="nu-btn-ghost" [href]="whatsapp" target="_blank" rel="noopener">WhatsApp us</a>
-          }
+          <a class="nu-btn-ghost" [href]="followUp()" target="_blank" rel="noopener">WhatsApp us</a>
+        </div>
+      </div>
+    } @else if (state() === 'whatsapp') {
+      <div class="done" role="status">
+        <span class="done__badge done__badge--wa" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z" /></svg>
+        </span>
+        <p class="done__lead">WhatsApp has opened with your request typed in. Press <strong>Send</strong> in WhatsApp to deliver it to {{ whatsappNumber }}.</p>
+        <p class="done__note">Nothing opened? Your browser may have blocked the new window — use the button below.</p>
+        <div class="done__actions">
+          <a class="wa-btn" [href]="whatsappSent()" target="_blank" rel="noopener">Open WhatsApp again</a>
+          <button type="button" class="nu-btn-ghost" (click)="close()">Close</button>
         </div>
       </div>
     } @else {
       <form class="form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
         <p class="form__intro">
-          Add the quantity and your details — the full request goes to our India office by e-mail and you get a
-          copy. Fields marked * are required.
+          Add the quantity and your details, then send the request by e-mail (you get a copy) or straight to our
+          WhatsApp. Fields marked * are required.
         </p>
 
         <div class="row row--product" [class.row--stack]="!productName()">
@@ -221,16 +233,21 @@
             <p class="alert">Please check the highlighted fields.</p>
           } @else if (state() === 'failed') {
             <p class="alert">
-              Your request could not be sent just now. Please try again, or call us on {{ office.phone }}.
+              Your request could not be sent by e-mail just now. Send it on WhatsApp instead, or call us on
+              {{ office.phone }}.
             </p>
           }
         </div>
 
         <div class="form__actions">
           <button type="submit" class="nu-btn-primary nu-btn-lg" [disabled]="state() === 'sending'">
-            {{ state() === 'sending' ? 'Sending…' : 'Send quote request' }}
+            {{ state() === 'sending' ? 'Sending…' : 'Send by e-mail' }}
           </button>
-          <button type="button" class="nu-btn-ghost nu-btn-lg" (click)="close()">Cancel</button>
+          <button type="button" class="wa-btn nu-btn-lg" (click)="sendWhatsapp()">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z" /></svg>
+            Send via WhatsApp
+          </button>
+          <button type="button" class="nu-btn-ghost nu-btn-lg form__cancel" (click)="close()">Cancel</button>
         </div>
       </form>
     }

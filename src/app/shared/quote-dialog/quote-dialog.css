@@ -342,3 +342,42 @@
   outline: 2px solid var(--color-nu-orange);
   outline-offset: 2px;
 }
+
+/* WhatsApp's own green, for the buttons that hand the request to WhatsApp. */
+.wa-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1.4rem;
+  border: 0;
+  border-radius: 999px;
+  background: #1fa855;
+  color: #fff;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.wa-btn:hover {
+  background: #178a45;
+}
+
+.wa-btn svg {
+  width: 1.15rem;
+  height: 1.15rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+.form__cancel {
+  margin-left: auto;
+}
+
+.done__badge--wa {
+  background: #e6f9ed;
+  color: #1a9e4b;
+}

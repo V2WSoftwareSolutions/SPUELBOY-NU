@@ -1,4 +1,5 @@
 import { NuAddon, NuOffice, NuProduct, NuSpecGroup } from '../models/product.model';
+import { WHATSAPP, generalEnquiry, whatsappLink } from './whatsapp';
 
 /**
  * Content source of truth for the landing page.
@@ -503,9 +504,9 @@ export const NU_OFFICES: NuOffice[] = [
     phone: '+91 99668 79792',
     phoneHref: '+919966879792',
     email: 'hello@manualglasswasher.in',
-    // Under the address in the footer: the same number on WhatsApp, and the e-mail.
+    // Under the address in the footer: WhatsApp (opens with a general enquiry typed in), and the e-mail.
     links: [
-      { kind: 'whatsapp', label: '+91 99668 79792', href: 'https://wa.me/919966879792' },
+      { kind: 'whatsapp', label: WHATSAPP.display, href: whatsappLink(generalEnquiry()) },
       { kind: 'email', label: 'hello@manualglasswasher.in', href: 'mailto:hello@manualglasswasher.in' },
     ],
     website: 'www.spulboy.in',

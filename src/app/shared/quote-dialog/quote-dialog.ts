@@ -15,11 +15,13 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 
 import { CATALOG_ITEMS } from '../../core/data/catalog.data';
 import { NU_OFFICES } from '../../core/data/nu-products.data';
+import { WHATSAPP, quoteEnquiry, whatsappLink } from '../../core/data/whatsapp';
 import { QuoteService } from '../../core/services/quote.service';
 import { CITY_PATTERN, QUOTE_LIMITS } from '../../../shared/quote-rules';
 import { emailValidator, keepDigits, keepNameCharacters, nameValidator, phoneValidator } from '../forms/contact-validators';
 
-type SubmitState = 'idle' | 'sending' | 'sent' | 'error' | 'failed';
+/** `whatsapp`: the request was handed to WhatsApp, where the visitor presses Send. */
+type SubmitState = 'idle' | 'sending' | 'sent' | 'error' | 'failed' | 'whatsapp';
 
 /**
  * The site-wide "Request a quote" dialog.
@@ -27,7 +29,7 @@ type SubmitState = 'idle' | 'sending' | 'sent' | 'error' | 'failed';
  * Any product's quote button opens it through `QuoteService.open()` with the
  * product filled in; the header's button opens it with a product picker. It is
  * a native <dialog> shown modally, so focus stays inside it and Escape closes
- * it. The request goes to `/api/quote`, which e-mails the India office and
+ * it. The request goes either to `/api/quote`, which e-mails the India office and
  * sends the visitor a thank-you.
  */
 @Component({
@@ -50,7 +52,13 @@ export class QuoteDialog {
   protected readonly limits = QUOTE_LIMITS;
 
   protected readonly office = NU_OFFICES.find((office) => office.id === 'india') ?? NU_OFFICES[0];
-  protected readonly whatsapp = this.office.links?.find((link) => link.kind === 'whatsapp')?.href ?? null;
+  protected readonly whatsappNumber = WHATSAPP.display;
+  /** The wa.me link of the last request handed to WhatsApp, to reopen it if needed. */
+  protected readonly whatsappSent = signal('');
+  /** After an e-mailed request: a WhatsApp chat that already names the reference. */
+  protected readonly followUp = computed(() =>
+    whatsappLink(`Hello SPÜLBOY® India,\nI have just sent quote request ${this.reference()} on spulboy.in.`),
+  );
 
   /**
    * Opened without a product (header, closing band), the form offers four
@@ -143,21 +151,54 @@ export class QuoteDialog {
     this.form.controls.quantity.markAsDirty();
   }
 
+  /** False (and the errors shown) when the form is not complete. */
+  private checkForm(): boolean {
+    if (this.form.valid) return true;
+    this.form.markAllAsTouched();
+    this.state.set('error');
+    this.dialogRef().nativeElement.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
+    return false;
+  }
+
+  /** The product's name as the visitor saw it. */
+  private productLabel(slug: string): string {
+    if (this.target()?.slug === slug) return this.target()!.name;
+    return (
+      CATALOG_ITEMS.find((item) => item.slug === slug)?.name ??
+      this.productOptions.find((option) => option.value === slug)?.label ??
+      slug
+    );
+  }
+
+  /**
+   * Hands the request to WhatsApp: opens a chat with the dedicated number with
+   * every field typed in. Nothing is sent until the visitor presses Send there.
+   */
+  protected sendWhatsapp(): void {
+    if (!this.checkForm()) return;
+    const value = this.form.getRawValue();
+    const link = whatsappLink(
+      quoteEnquiry({
+        product: this.productLabel(value.productSlug),
+        quantity: Number(value.quantity),
+        name: value.name,
+        company: value.company,
+        city: value.city,
+        phone: value.phone,
+        email: value.email,
+        message: value.message,
+      }),
+    );
+    this.whatsappSent.set(link);
+    window.open(link, '_blank', 'noopener');
+    this.state.set('whatsapp');
+  }
+
   protected submit(): void {
-    if (this.form.invalid) {
-      this.form.markAllAsTouched();
-      this.state.set('error');
-      this.dialogRef().nativeElement.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
-      return;
-    }
+    if (!this.checkForm()) return;
 
     const value = this.form.getRawValue();
-    const product =
-      this.target()?.slug === value.productSlug
-        ? this.target()!.name
-        : (CATALOG_ITEMS.find((item) => item.slug === value.productSlug)?.name ??
-          this.productOptions.find((option) => option.value === value.productSlug)?.label ??
-          value.productSlug);
+    const product = this.productLabel(value.productSlug);
 
     this.state.set('sending');
     this.quotes

@@ -37,6 +37,21 @@ request to the India office (Reply-To: the visitor) and sends the visitor a than
 protection: a hidden honeypot field (filled ⇒ silently dropped), required fields, consent, and the
 same 5-per-15-minutes per-IP limit as the contact form.
 
+### WhatsApp
+
+Every WhatsApp button opens a chat with the dedicated number **with the query already typed in** —
+the visitor only presses Send. Links are `https://wa.me/<number>?text=<message>`, built in
+[`core/data/whatsapp.ts`](src/app/core/data/whatsapp.ts); change the number there (digits only,
+with country code). The message depends on where the visitor tapped:
+
+| Where | Message |
+| --- | --- |
+| Floating button on a product page, product page "WhatsApp" button | "I'm interested in the <product>…" + the page link |
+| Floating button elsewhere, footer, contact page, closing bands | General enquiry |
+| Quote form → **Send via WhatsApp** | The whole request: product, quantity, name, company, city, phone, e-mail, message |
+
+"Send via WhatsApp" needs no server, so it works even where the e-mail endpoint is not deployed.
+
 > **Deployment note.** `angular.json` builds with `outputMode: "static"`, which emits only static
 > files — no Node server — and `ng serve` does not run the Express routes either. The e-mail
 > endpoints (`/api/contact`, `/api/quote`) therefore need the SSR server: switch to

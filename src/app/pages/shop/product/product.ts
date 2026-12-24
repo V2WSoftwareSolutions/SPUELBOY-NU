@@ -2,9 +2,10 @@ import { ChangeDetectionStrategy, Component, computed, effect, inject, input, si
 import { Meta, Title } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
 
-import { CATALOG_ITEMS, accessoriesFor, catalogLine, findItem } from '../../../core/data/catalog.data';
+import { CATALOG_ITEMS, accessoriesFor, catalogLine, findItem, itemPath } from '../../../core/data/catalog.data';
+import { productEnquiry, whatsappLink } from '../../../core/data/whatsapp';
 import { VIDEOS } from '../../../core/data/info.data';
-import { NU_CATALOGUE, NU_OFFICES, NU_PRODUCTS } from '../../../core/data/nu-products.data';
+import { NU_CATALOGUE, NU_PRODUCTS } from '../../../core/data/nu-products.data';
 import { CatalogLineId } from '../../../core/models/site.model';
 import { QuoteService } from '../../../core/services/quote.service';
 import { CtaBand } from '../../../shared/cta-band/cta-band';
@@ -39,8 +40,6 @@ export class ProductPage {
   readonly slug = input.required<string>();
 
   protected readonly catalogue = NU_CATALOGUE;
-  protected readonly office = NU_OFFICES.find((office) => office.id === 'india') ?? NU_OFFICES[0];
-  protected readonly whatsapp = this.office.links?.find((link) => link.kind === 'whatsapp')?.href ?? null;
 
   protected readonly item = computed(() => {
     const item = findItem(this.slug());
@@ -50,6 +49,12 @@ export class ProductPage {
   protected readonly lineInfo = computed(() => {
     const item = this.item();
     return item ? catalogLine(item.line as CatalogLineId) : null;
+  });
+
+  /** WhatsApp with "I'm interested in <this product>" and the page link typed in. */
+  protected readonly whatsapp = computed(() => {
+    const item = this.item();
+    return item ? whatsappLink(productEnquiry(item.name, itemPath(item))) : null;
   });
 
   /** The 3D product entry, for devices that have one. */
