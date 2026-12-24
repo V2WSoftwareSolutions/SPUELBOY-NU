@@ -49,22 +49,25 @@
           copy. Fields marked * are required.
         </p>
 
-        <div class="row row--product">
+        <div class="row row--product" [class.row--stack]="!productName()">
           <div class="field">
             @if (productName()) {
               <span class="field__label" id="quote-product-label">Product</span>
               <p class="product-chip" aria-describedby="quote-product-label">{{ productName() }}</p>
             } @else {
-              <label for="quote-product">Product <span aria-hidden="true">*</span></label>
-              <app-nu-select
-                inputId="quote-product"
-                label="Product"
-                placeholder="Choose a product"
-                formControlName="productSlug"
-                [options]="productOptions"
-              />
+              <fieldset class="choices">
+                <legend class="field__label">What would you like a quote for? <span aria-hidden="true">*</span></legend>
+                <div class="choices__row">
+                  @for (option of productOptions; track option.value) {
+                    <label class="choice">
+                      <input type="radio" formControlName="productSlug" [value]="option.value" />
+                      <span>{{ option.label }}</span>
+                    </label>
+                  }
+                </div>
+              </fieldset>
               @if (invalid('productSlug')) {
-                <p class="field__error">Please choose a product.</p>
+                <p class="field__error">Please choose one.</p>
               }
             }
           </div>

@@ -106,6 +106,8 @@
 @media (min-width: 560px) {
   .row { grid-template-columns: 1fr 1fr; }
   .row--product { grid-template-columns: 1fr 11rem; }
+  .row--stack { grid-template-columns: 1fr; }
+  .row--stack .field--qty { max-width: 11rem; }
 }
 
 .field {
@@ -278,4 +280,65 @@
 
 .done__actions {
   margin-top: 0.5rem;
+}
+
+/* Product choice when the form opens without a product: four plain pills. */
+.choices {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.choices legend {
+  margin-bottom: 0.5rem;
+  padding: 0;
+}
+
+.choices legend span {
+  color: var(--color-nu-orange);
+}
+
+.choices__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.choice {
+  position: relative;
+  cursor: pointer;
+}
+
+.choice input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.choice span {
+  display: inline-block;
+  padding: 0.6rem 1rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--color-nu-hairline);
+  background: var(--color-nu-paper);
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--color-nu-body);
+  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+
+.choice:hover span {
+  border-color: var(--color-nu-orange);
+}
+
+.choice input:checked + span {
+  border-color: var(--color-nu-orange);
+  background: var(--color-nu-orange-soft);
+  color: var(--color-nu-orange-deep);
+}
+
+.choice input:focus-visible + span {
+  outline: 2px solid var(--color-nu-orange);
+  outline-offset: 2px;
 }

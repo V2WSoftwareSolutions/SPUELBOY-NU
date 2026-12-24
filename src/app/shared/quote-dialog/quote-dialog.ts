@@ -18,7 +18,6 @@ import { NU_OFFICES } from '../../core/data/nu-products.data';
 import { QuoteService } from '../../core/services/quote.service';
 import { CITY_PATTERN, QUOTE_LIMITS } from '../../../shared/quote-rules';
 import { emailValidator, keepDigits, keepNameCharacters, nameValidator, phoneValidator } from '../forms/contact-validators';
-import { NuSelect, NuSelectOption } from '../nu-select/nu-select';
 
 type SubmitState = 'idle' | 'sending' | 'sent' | 'error' | 'failed';
 
@@ -33,7 +32,7 @@ type SubmitState = 'idle' | 'sending' | 'sent' | 'error' | 'failed';
  */
 @Component({
   selector: 'app-quote-dialog',
-  imports: [ReactiveFormsModule, NuSelect],
+  imports: [ReactiveFormsModule],
   templateUrl: './quote-dialog.html',
   styleUrl: './quote-dialog.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -53,10 +52,18 @@ export class QuoteDialog {
   protected readonly office = NU_OFFICES.find((office) => office.id === 'india') ?? NU_OFFICES[0];
   protected readonly whatsapp = this.office.links?.find((link) => link.kind === 'whatsapp')?.href ?? null;
 
-  protected readonly productOptions: NuSelectOption[] = CATALOG_ITEMS.map((item) => ({
-    value: item.slug,
-    label: item.name,
-  }));
+  /**
+   * Opened without a product (header, closing band), the form offers four
+   * plain choices instead of a long list: the three devices and "tabs &
+   * spares" — the message field takes the details.
+   */
+  protected readonly productOptions: { value: string; label: string }[] = [
+    ...CATALOG_ITEMS.filter((item) => item.kind === 'device').map((item) => ({
+      value: item.slug,
+      label: item.name.replace(/^SPÜLBOY®?\s*/, ''),
+    })),
+    { value: 'tabs-and-spares', label: 'Tabs & spares' },
+  ];
 
   protected readonly form = this.fb.nonNullable.group({
     productSlug: ['', Validators.required],
@@ -87,7 +94,7 @@ export class QuoteDialog {
         dialog.showModal();
         // Land on the first field the visitor has to fill.
         queueMicrotask(() =>
-          (dialog.querySelector<HTMLElement>('[data-autofocus]') ?? dialog.querySelector<HTMLElement>('#quote-product'))?.focus(),
+          (dialog.querySelector<HTMLElement>('[data-autofocus]') ?? dialog.querySelector<HTMLElement>('.choice input'))?.focus(),
         );
       } else if (!open && dialog.open) {
         dialog.close();
@@ -148,7 +155,9 @@ export class QuoteDialog {
     const product =
       this.target()?.slug === value.productSlug
         ? this.target()!.name
-        : (this.productOptions.find((option) => option.value === value.productSlug)?.label ?? value.productSlug);
+        : (CATALOG_ITEMS.find((item) => item.slug === value.productSlug)?.name ??
+          this.productOptions.find((option) => option.value === value.productSlug)?.label ??
+          value.productSlug);
 
     this.state.set('sending');
     this.quotes
