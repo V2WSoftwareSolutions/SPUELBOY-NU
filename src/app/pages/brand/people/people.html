@@ -13,11 +13,11 @@
         <p class="section-lead">{{ group.lead }}</p>
       </header>
 
-      <ul class="grid-auto team" style="--min: 260px">
+      <ul class="team">
         @for (person of group.people; track person.name) {
           <li>
             <article class="person">
-              <div class="person__photo">
+              <div class="person__photo" [class.person__photo--initials]="!person.photo">
                 @if (person.photo) {
                   <img [src]="person.photo" [alt]="'Portrait of ' + person.name" loading="lazy" width="600" height="600" />
                 } @else {

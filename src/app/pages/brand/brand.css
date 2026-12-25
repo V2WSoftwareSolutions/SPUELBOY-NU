@@ -247,6 +247,19 @@
 }
 
 /* -------------------------------------------------------------- people */
+/*
+ * Cards stack photo-over-text on phones and turn side-by-side (photo left)
+ * from 640px: one per row on tablets, two per row from 1024px.
+ */
+.team {
+  display: grid;
+  gap: 1.25rem;
+}
+
+@media (min-width: 1024px) {
+  .team { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
 .person {
   display: flex;
   flex-direction: column;
@@ -258,22 +271,63 @@
 }
 
 .person__photo {
+  position: relative;
   display: grid;
   place-items: center;
+  flex-shrink: 0;
   aspect-ratio: 1 / 1;
-  background: linear-gradient(150deg, var(--color-nu-orange), var(--color-nu-orange-deep));
+  background: var(--color-nu-mist);
 }
 
-.person__photo img { width: 100%; height: 100%; object-fit: cover; }
+.person__photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 25%;
+}
+
+/* No portrait yet: a quiet tinted tile with the initials, not a big orange block. */
+.person__photo--initials {
+  aspect-ratio: 5 / 2;
+  background: var(--color-nu-orange-soft);
+}
 
 .person__initials {
+  display: grid;
+  place-items: center;
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: 50%;
+  border: 2px solid var(--color-nu-orange);
   font-family: var(--font-display);
-  font-size: 4rem;
+  font-size: 1.6rem;
   font-weight: 600;
-  color: rgba(255, 255, 255, 0.92);
+  letter-spacing: 0.04em;
+  color: var(--color-nu-orange-deep);
+  background: var(--color-nu-paper);
 }
 
 .person__body { padding: 1.35rem; }
+
+@media (min-width: 640px) {
+  .person { flex-direction: row; }
+
+  .person__photo,
+  .person__photo--initials {
+    width: 12rem;
+    aspect-ratio: auto;
+    min-height: 12rem;
+  }
+
+  .person__body { align-self: center; padding: 1.5rem 1.6rem; }
+}
+
+@media (min-width: 1280px) {
+  .person__photo,
+  .person__photo--initials { width: 13.5rem; min-height: 13.5rem; }
+}
 
 .person__name {
   font-size: 1.2rem;
@@ -303,9 +357,6 @@
   gap: 0.4rem 1.25rem;
   margin-top: 0.85rem;
 }
-
-/* Two people per group: keep the cards from stretching across a wide screen. */
-.team { max-width: 58rem; }
 
 .quote__text--long {
   margin-top: 0.75rem;
