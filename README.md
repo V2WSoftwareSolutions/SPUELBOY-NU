@@ -88,7 +88,7 @@ All content is data; no component has to change for a content edit.
   consumables and spare parts use the manufacturer's shop photos from spuelboy.de
   (`public/gallery/parts/`), and the Neptun T2000 uses its spuelboy.de product photos (item 1670). An item without photos falls back to a drawn "Photo coming soon" tile.
   Photos on a white or transparent background blend into the tiles best.
-- **People** — `PEOPLE_GROUPS` lists the team in Germany and India. Add portraits (square, ≥ 600 px) to `public/people/` and set `photo`; Mia Schäfer’s job title and portrait are still to come.
+- **People** — `PEOPLE_GROUPS` lists the team in Germany and India. Add portraits (square, ≥ 600 px) to `public/people/` and set `photo`; Mia Schäfer’s job title is still to come.
 - **Range** — NU® PORTABLE and NU® BUILT-IN (NU® Line), Neptun T2000 (Classic Line), plus their
   consumables and spares. A consumable's `fits` puts it on the matching line page too.
 - **DATA TODO** — marked in the data files: milestone years, article numbers and weights, and the

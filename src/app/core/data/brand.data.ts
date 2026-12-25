@@ -169,10 +169,10 @@ export const PEOPLE_GROUPS: PeopleGroup[] = [
       },
       {
         name: 'Mia Schäfer',
-        // DATA TODO — confirm Mia's job title and supply a portrait.
+        // DATA TODO — confirm Mia's job title.
         role: 'Schäfer Produkte GmbH, Wuppertal',
         bio: 'Part of the SPÜLBOY® team at Schäfer Produkte GmbH in Wuppertal, Germany, where every device is designed and built.',
-        photo: null,
+        photo: '/people/mia-schaefer.webp',
         linkedin: 'https://www.linkedin.com/in/mia-sch%C3%A4fer-23582a262/',
       },
     ],
