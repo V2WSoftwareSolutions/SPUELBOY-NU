@@ -113,6 +113,16 @@ export interface Person {
   /** Ways to reach this person, shown under the bio. */
   phone?: string;
   phoneHref?: string;
+  /** Public LinkedIn profile. */
+  linkedin?: string;
+}
+
+/** A titled block of people on the People page. */
+export interface PeopleGroup {
+  id: string;
+  title: string;
+  lead: string;
+  people: Person[];
 }
 
 /* ---------------------------------------------------------------------- info */

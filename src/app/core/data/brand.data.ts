@@ -1,4 +1,4 @@
-import { Milestone, Person, Pillar } from '../models/site.model';
+import { Milestone, PeopleGroup, Pillar } from '../models/site.model';
 
 /**
  * Content of the Brand menu: company history, philosophy, India vision and
@@ -150,28 +150,52 @@ export const INDIA_VISION = {
 };
 
 /**
- * Team profiles. DATA TODO — Chef Tree to supply names, roles, short bios and
- * portraits (square, at least 600 px, in `public/people/`).
+ * Team profiles, grouped by where people work. DATA TODO — Chef Tree to supply
+ * the remaining roles, short bios and portraits (square, at least 600 px, in
+ * `public/people/`).
  */
-export const PEOPLE: Person[] = [
+export const PEOPLE_GROUPS: PeopleGroup[] = [
   {
-    name: 'Kailash',
-    role: 'SPÜLBOY® India — your contact',
-    bio: 'Your first contact for SPÜLBOY® in India: product advice, quotes, demos and orders.',
-    photo: null,
-    phone: '+91 99668 79792',
-    phoneHref: '+919966879792',
+    id: 'germany',
+    title: 'The makers in Germany',
+    lead: 'Schäfer Produkte GmbH in Wuppertal designs, tools and builds every SPÜLBOY®, and stands behind it with a 2-year manufacturer’s warranty.',
+    people: [
+      {
+        name: 'Jürgen Schäfer',
+        role: 'Managing Director, Schäfer Produkte GmbH',
+        bio: 'Leads the Wuppertal company behind SPÜLBOY®, with more than five decades of experience in plastics production and an ISO 9001:2015-certified quality system.',
+        photo: '/people/juergen-schaefer.webp',
+        linkedin: 'https://www.linkedin.com/in/j%C3%BCrgen-sch%C3%A4fer-480309125/',
+      },
+      {
+        name: 'Mia Schäfer',
+        // DATA TODO — confirm Mia's job title and supply a portrait.
+        role: 'Schäfer Produkte GmbH, Wuppertal',
+        bio: 'Part of the SPÜLBOY® team at Schäfer Produkte GmbH in Wuppertal, Germany, where every device is designed and built.',
+        photo: null,
+        linkedin: 'https://www.linkedin.com/in/mia-sch%C3%A4fer-23582a262/',
+      },
+    ],
   },
   {
-    name: 'Chef Tree Enterprises',
-    role: 'Sales & service partner, Bengaluru',
-    bio: 'The official SPÜLBOY® partner for India — stock, delivery, training and after-sales support.',
-    photo: null,
-  },
-  {
-    name: 'Schäfer Produkte GmbH',
-    role: 'Manufacturer, Wuppertal, Germany',
-    bio: 'Designs, tools and builds every SPÜLBOY® in Germany, and stands behind it with a 2-year manufacturer’s warranty.',
-    photo: null,
+    id: 'india',
+    title: 'Your team in India',
+    lead: 'Chef Tree Enterprises in Bengaluru is the official SPÜLBOY® partner for India: advice, quotes, delivery and after-sales service.',
+    people: [
+      {
+        name: 'Kailash',
+        role: 'SPÜLBOY® India — your contact',
+        bio: 'Your first contact for SPÜLBOY® in India: product advice, quotes, demos and orders.',
+        photo: null,
+        phone: '+91 99668 79792',
+        phoneHref: '+919966879792',
+      },
+      {
+        name: 'Chef Tree Enterprises',
+        role: 'Sales & service partner, Bengaluru',
+        bio: 'Stock, delivery, installation help, staff training and after-sales support across India.',
+        photo: null,
+      },
+    ],
   },
 ];

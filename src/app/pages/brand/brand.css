@@ -297,10 +297,15 @@
   color: var(--color-nu-body);
 }
 
-.person__phone {
-  display: inline-block;
+.person__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.25rem;
   margin-top: 0.85rem;
 }
+
+/* Two people per group: keep the cards from stretching across a wide screen. */
+.team { max-width: 58rem; }
 
 .quote__text--long {
   margin-top: 0.75rem;
