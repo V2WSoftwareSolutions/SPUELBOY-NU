@@ -183,12 +183,13 @@ export const PEOPLE_GROUPS: PeopleGroup[] = [
     lead: 'Chef Tree Enterprises in Bengaluru is the official SPÜLBOY® partner for India: advice, quotes, delivery and after-sales service.',
     people: [
       {
-        name: 'Kailash',
+        name: 'Kailash Kattalay',
         role: 'SPÜLBOY® India — your contact',
         bio: 'Your first contact for SPÜLBOY® in India: product advice, quotes, demos and orders.',
         photo: null,
         phone: '+91 99668 79792',
         phoneHref: '+919966879792',
+        linkedin: 'https://www.linkedin.com/in/kailash-kattalay/',
       },
       {
         name: 'Chef Tree Enterprises',
