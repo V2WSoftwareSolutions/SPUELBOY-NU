@@ -1,0 +1,32 @@
+<app-page-hero
+  eyebrow="Product & video"
+  title="See SPÜLBOY® in action"
+  lead="Manuals, set-up guides and a look inside the factory. The manufacturer also publishes the manuals in Hindi and other languages — ask us for the version you need."
+  [crumbs]="[{ label: 'Info', path: '/info/faq' }, { label: 'Product & video' }]"
+/>
+
+<section class="section">
+  <div class="page-container">
+    <ul class="grid-auto" style="--min: 330px">
+      @for (video of videos; track video.id) {
+        <li>
+          <article class="video">
+            <app-video-player [videoId]="video.id" [title]="video.title" />
+            <div class="video__body">
+              <h2 class="video__title">{{ video.title }}</h2>
+              <p class="video__text">{{ video.text }}</p>
+              @if (video.languages) {
+                <p class="video__lang">{{ video.languages }}</p>
+              }
+              @if (video.productPath) {
+                <a class="text-link video__link" [routerLink]="video.productPath">View the {{ video.productName }} →</a>
+              }
+            </div>
+          </article>
+        </li>
+      }
+    </ul>
+  </div>
+</section>
+
+<app-cta-band title="Want a live demo?" text="We are happy to show a SPÜLBOY® at your venue. Tell us where you are and we’ll arrange it." />

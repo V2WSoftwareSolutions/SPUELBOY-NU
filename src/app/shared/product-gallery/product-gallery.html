@@ -1,0 +1,72 @@
+<div class="gallery">
+  @if (slide() === '3d' && viewer(); as viewer) {
+    <div class="gallery__viewer">
+      <ng-container [ngTemplateOutlet]="viewer" />
+    </div>
+  } @else {
+    <figure class="gallery__main">
+      @if (current(); as image) {
+        <img
+          [src]="image.src"
+          [alt]="image.alt"
+          [width]="image.width"
+          [height]="image.height"
+          [class.cover]="image.fit === 'cover'"
+          decoding="async"
+        />
+        @if (image.caption) {
+          <figcaption>{{ image.caption }}</figcaption>
+        }
+      } @else {
+        <app-catalog-icon [icon]="icon()" [alt]="productName()" label="Photos coming soon" />
+      }
+
+      @if (viewer()) {
+        <button type="button" class="open3d" (click)="select('3d')">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Zm0 0v18m8-13.5-8 4.5-8-4.5" /></svg>
+          View in 3D
+        </button>
+      }
+    </figure>
+  }
+
+  @if (slides().length > 1) {
+    <div
+      class="gallery__thumbs"
+      role="group"
+      [attr.aria-label]="'Pictures and 3D view of the ' + productName()"
+      (keydown.arrowRight)="step(1, $event)"
+      (keydown.arrowLeft)="step(-1, $event)"
+    >
+      @for (entry of slides(); track entry) {
+        @if (entry === '3d') {
+          <button
+            type="button"
+            class="thumb thumb--3d"
+            [class.thumb--active]="slide() === '3d'"
+            [attr.aria-pressed]="slide() === '3d'"
+            aria-label="Interactive 3D view — turn the product 360°"
+            [tabindex]="slide() === '3d' ? 0 : -1"
+            (click)="select('3d')"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Zm0 0v18m8-13.5-8 4.5-8-4.5" /></svg>
+            <span class="thumb__label">3D</span>
+            <span class="thumb__sub">360°</span>
+          </button>
+        } @else {
+          <button
+            type="button"
+            class="thumb"
+            [class.thumb--active]="slide() === entry"
+            [attr.aria-pressed]="slide() === entry"
+            [attr.aria-label]="'Picture ' + (entry + 1) + ' of ' + images().length + (images()[entry].caption ? ': ' + images()[entry].caption : '')"
+            [tabindex]="slide() === entry ? 0 : -1"
+            (click)="select(entry)"
+          >
+            <img [src]="images()[entry].src" alt="" loading="lazy" decoding="async" [class.cover]="images()[entry].fit === 'cover'" />
+          </button>
+        }
+      }
+    </div>
+  }
+</div>

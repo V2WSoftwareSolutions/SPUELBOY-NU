@@ -1,0 +1,51 @@
+:host {
+  position: fixed;
+  right: max(1.25rem, env(safe-area-inset-right));
+  bottom: max(1.25rem, env(safe-area-inset-bottom));
+  z-index: 40;
+}
+
+.fab {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  height: 3.5rem;
+  padding: 0 1.1rem 0 0.95rem;
+  border-radius: 999px;
+  background: #1fa855;
+  color: #fff;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 10px 28px rgba(16, 90, 46, 0.35);
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.fab:hover {
+  background: #178a45;
+  transform: translateY(-2px);
+}
+
+.fab svg {
+  flex: none;
+  width: 1.65rem;
+  height: 1.65rem;
+  fill: currentColor;
+}
+
+/* On phones the button is the round icon only. */
+@media (max-width: 639px) {
+  .fab {
+    width: 3.5rem;
+    justify-content: center;
+    padding: 0;
+  }
+
+  .fab__text {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fab:hover { transform: none; }
+}

@@ -1,0 +1,62 @@
+<app-page-hero
+  eyebrow="Company history"
+  [title]="intro.title"
+  [lead]="intro.lead"
+  [crumbs]="[{ label: 'Brand', path: '/brand/history' }, { label: 'Company history' }]"
+/>
+
+<section class="section">
+  <div class="page-container">
+    <ul class="facts">
+      @for (fact of facts; track fact.label) {
+        <li class="fact">
+          <span class="fact__value">{{ fact.value }}</span>
+          <span class="fact__label">{{ fact.label }}</span>
+        </li>
+      }
+    </ul>
+  </div>
+</section>
+
+<section class="section section--tint" aria-labelledby="milestones-title">
+  <div class="page-container">
+    <div class="section-head section-head--center">
+      <p class="nu-label">The SPÜLBOY® story</p>
+      <h2 class="section-title" id="milestones-title">Key milestones</h2>
+    </div>
+    <ol class="timeline">
+      @for (milestone of milestones; track milestone.title) {
+        <li class="milestone">
+          <p class="milestone__marker">{{ milestone.marker }}</p>
+          <h3 class="milestone__title">{{ milestone.title }}</h3>
+          <p class="milestone__text">{{ milestone.text }}</p>
+        </li>
+      }
+    </ol>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="typical-title">
+  <div class="page-container split">
+    <div>
+      <p class="nu-label">Typical SPÜLBOY®</p>
+      <h2 class="section-title" id="typical-title">Plastics expertise, from the idea to the series</h2>
+      <p class="section-lead">
+        Tool-making, development and production sit side by side in Wuppertal. That is why every SPÜLBOY® part fits,
+        lasts and can be replaced — and why the company also co-develops products for others, from antimicrobial
+        materials to fully biodegradable plastics.
+      </p>
+      <p style="margin-top: 1.5rem"><a class="nu-btn-primary" routerLink="/brand/philosophy">Our philosophy</a></p>
+    </div>
+    <ul class="grid-auto" style="--min: 220px">
+      @for (promise of promises; track promise.title) {
+        <li class="tile">
+          <h3 class="tile__title">{{ promise.title }}</h3>
+          <p class="tile__text">{{ promise.text }}</p>
+        </li>
+      }
+    </ul>
+  </div>
+</section>
+
+<app-cta-band />

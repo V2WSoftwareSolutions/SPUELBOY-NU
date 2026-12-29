@@ -1,0 +1,51 @@
+<app-page-hero
+  eyebrow="People"
+  title="The team behind SPÜLBOY® India"
+  lead="German engineering, served by a local team. Meet the people who advise you, deliver your order and stand behind every device."
+  [crumbs]="[{ label: 'Brand', path: '/brand/history' }, { label: 'People' }]"
+/>
+
+@for (group of groups; track group.id; let odd = $odd) {
+  <section class="section" [class.section--tint]="odd" [attr.aria-labelledby]="'team-' + group.id">
+    <div class="page-container">
+      <header class="section-head">
+        <h2 class="section-title" [id]="'team-' + group.id">{{ group.title }}</h2>
+        <p class="section-lead">{{ group.lead }}</p>
+      </header>
+
+      <ul class="team">
+        @for (person of group.people; track person.name) {
+          <li>
+            <article class="person">
+              <div class="person__photo" [class.person__photo--initials]="!person.photo">
+                @if (person.photo) {
+                  <img [src]="person.photo" [alt]="'Portrait of ' + person.name" loading="lazy" width="600" height="600" />
+                } @else {
+                  <span class="person__initials" aria-hidden="true">{{ initials(person.name) }}</span>
+                }
+              </div>
+              <div class="person__body">
+                <h3 class="person__name">{{ person.name }}</h3>
+                <p class="person__role">{{ person.role }}</p>
+                <p class="person__bio">{{ person.bio }}</p>
+                @if (person.phone || person.linkedin) {
+                  <p class="person__links">
+                    @if (person.phone) {
+                      <a class="text-link" [href]="'tel:' + person.phoneHref">{{ person.phone }}</a>
+                    }
+                    @if (person.linkedin) {
+                      <a class="text-link" [href]="person.linkedin" target="_blank" rel="noopener noreferrer"
+                        [attr.aria-label]="person.name + ' on LinkedIn (opens in a new tab)'">LinkedIn ↗</a>
+                    }
+                  </p>
+                }
+              </div>
+            </article>
+          </li>
+        }
+      </ul>
+    </div>
+  </section>
+}
+
+<app-cta-band title="Want to join the team or become a dealer?" text="We are building our network across India. Tell us about yourself and we’ll be in touch." />

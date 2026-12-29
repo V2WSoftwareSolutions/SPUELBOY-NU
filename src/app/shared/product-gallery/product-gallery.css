@@ -1,0 +1,231 @@
+:host {
+  display: block;
+}
+
+/* ------------------------------------------------------------- the stage */
+
+.gallery__main {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  margin: 0;
+  overflow: hidden;
+  border-radius: var(--radius-nu);
+  border: 1px solid var(--color-nu-hairline);
+  background:
+    radial-gradient(60% 60% at 50% 45%, #fff, transparent 75%),
+    linear-gradient(160deg, var(--color-nu-shell), var(--color-nu-mist));
+}
+
+@media (max-width: 1023px) {
+  .gallery__main {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+.gallery__main img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: clamp(1rem, 4vw, 2.5rem);
+  mix-blend-mode: multiply;
+  animation: fade 0.35s ease;
+}
+
+.gallery__main img.cover {
+  object-fit: cover;
+  padding: 0;
+  mix-blend-mode: normal;
+}
+
+.gallery__main figcaption {
+  position: absolute;
+  left: 1rem;
+  bottom: 1rem;
+  max-width: calc(100% - 2rem);
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-nu-body);
+}
+
+/* "View in 3D": the one-tap switch on the main photo. */
+.open3d {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 0.95rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--color-nu-ink);
+  color: #fff;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(20, 24, 28, 0.2);
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.open3d:hover {
+  background: #000;
+  transform: translateY(-1px);
+}
+
+.open3d svg,
+.thumb--3d svg {
+  fill: none;
+  stroke: var(--color-nu-orange);
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+}
+
+.open3d svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.gallery__viewer {
+  animation: fade 0.35s ease;
+}
+
+/* ---------------------------------------------------------- thumbnails */
+
+.gallery__thumbs {
+  display: flex;
+  gap: 0.65rem;
+  margin-top: 0.85rem;
+  overflow-x: auto;
+  padding: 0.15rem 0.15rem 0.35rem;
+}
+
+.thumb {
+  position: relative;
+  flex: none;
+  width: 5rem;
+  height: 5rem;
+  padding: 0.4rem;
+  overflow: hidden;
+  border-radius: 0.9rem;
+  border: 2px solid var(--color-nu-hairline);
+  background: var(--color-nu-paper);
+  cursor: pointer;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+
+.thumb img.cover {
+  object-fit: cover;
+  border-radius: 0.5rem;
+  mix-blend-mode: normal;
+}
+
+.thumb:hover {
+  border-color: color-mix(in srgb, var(--color-nu-orange) 50%, var(--color-nu-hairline));
+  transform: translateY(-1px);
+}
+
+.thumb--active {
+  border-color: var(--color-nu-orange);
+  box-shadow: 0 0 0 3px var(--color-nu-orange-soft);
+}
+
+/* The 3D tile: dark, so it reads as a different kind of view. */
+.thumb--3d {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 0.1rem;
+  border-color: var(--color-nu-ink);
+  background:
+    radial-gradient(80% 80% at 30% 20%, rgba(233, 107, 18, 0.28), transparent 70%),
+    var(--color-nu-ink);
+  color: #fff;
+}
+
+.thumb--3d svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.thumb__label {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.thumb__sub {
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #aab3bb;
+}
+
+.thumb--3d.thumb--active {
+  border-color: var(--color-nu-orange);
+}
+
+@keyframes fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery__main img,
+  .gallery__viewer { animation: none; }
+}
+
+/* Phones: smaller thumbnails so the whole row — 3D tile included — fits
+   without sideways scrolling; and no visible scrollbar if it ever has to. */
+.gallery__thumbs {
+  scrollbar-width: none;
+}
+
+.gallery__thumbs::-webkit-scrollbar {
+  display: none;
+}
+
+@media (max-width: 639px) {
+  .gallery__thumbs {
+    gap: 0.5rem;
+  }
+
+  .thumb {
+    width: 3.75rem;
+    height: 3.75rem;
+    padding: 0.3rem;
+    border-radius: 0.75rem;
+  }
+
+  .thumb--3d svg {
+    width: 1.15rem;
+    height: 1.15rem;
+  }
+
+  .thumb__label {
+    font-size: 0.875rem;
+  }
+
+  .thumb__sub {
+    display: none;
+  }
+
+  .open3d {
+    top: 0.75rem;
+    right: 0.75rem;
+    padding: 0.45rem 0.8rem;
+    font-size: 0.75rem;
+  }
+}

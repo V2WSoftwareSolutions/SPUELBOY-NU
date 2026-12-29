@@ -1,0 +1,62 @@
+<app-page-hero
+  eyebrow="India vision & mission"
+  [title]="india.title"
+  [lead]="india.lead"
+  [crumbs]="[{ label: 'Brand', path: '/brand/history' }, { label: 'India vision & mission' }]"
+/>
+
+<section class="section">
+  <div class="page-container split">
+    <blockquote class="quote">
+      <p class="nu-label" style="color: var(--color-nu-orange)">Our vision</p>
+      <p class="quote__text quote__text--long">{{ india.vision }}</p>
+      <p class="quote__by">— SPÜLBOY® India, Bengaluru</p>
+    </blockquote>
+    <div>
+      <p class="nu-label">Our mission</p>
+      <h2 class="section-title">What we do for Indian venues</h2>
+      <ol class="numbered" style="margin-top: 1.5rem">
+        @for (point of india.mission; track point.title) {
+          <li>
+            <h3>{{ point.title }}</h3>
+            <p>{{ point.text }}</p>
+          </li>
+        }
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tint" aria-labelledby="goals-title">
+  <div class="page-container">
+    <div class="section-head">
+      <p class="nu-label">Goals for the Indian market</p>
+      <h2 class="section-title" id="goals-title">The difference we want to make</h2>
+    </div>
+    <ul class="facts">
+      @for (goal of india.goals; track goal.label) {
+        <li class="fact">
+          <span class="fact__value">{{ goal.value }}</span>
+          <span class="fact__label">{{ goal.label }}</span>
+        </li>
+      }
+    </ul>
+  </div>
+</section>
+
+<section class="section section--dark" aria-labelledby="sectors-title">
+  <div class="page-container">
+    <div class="section-head">
+      <p class="nu-label">Who we serve</p>
+      <h2 class="section-title" id="sectors-title">Made for Indian hospitality</h2>
+      <p class="section-lead">From a twelve-tap brewery to a wedding caterer with a pop-up bar: wherever glasses are poured, a SPÜLBOY® fits.</p>
+    </div>
+    <ul class="chips">
+      @for (sector of india.sectors; track sector) {
+        <li>{{ sector }}</li>
+      }
+    </ul>
+  </div>
+</section>
+
+<app-cta-band />

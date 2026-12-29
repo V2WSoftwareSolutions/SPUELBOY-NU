@@ -1,0 +1,42 @@
+<app-page-hero
+  [eyebrow]="info().eyebrow"
+  [title]="info().title"
+  [lead]="info().lead"
+  [crumbs]="[{ label: 'Shop', path: '/shop' }, { label: info().name }]"
+/>
+
+<section class="section">
+  <div class="page-container">
+    <nav class="tabs" aria-label="Product lines">
+      @for (entry of lines; track entry.id) {
+        <a class="tabs__link" [routerLink]="'/shop/' + entry.id" routerLinkActive="tabs__link--on" ariaCurrentWhenActive="page">
+          {{ entry.name }}
+        </a>
+      }
+    </nav>
+
+    @for (group of groups(); track group.title) {
+      @if (group.title) {
+        <h2 class="group-title">{{ group.title }}</h2>
+      }
+      @if (group.featured) {
+        <ul class="grid-auto" style="--min: 340px">
+          @for (item of group.items; track item.slug) {
+            <li><app-device-feature [item]="item" /></li>
+          }
+        </ul>
+      } @else {
+        <ul class="grid-auto" style="--min: 240px">
+          @for (item of group.items; track item.slug) {
+            <li><app-product-card [item]="item" /></li>
+          }
+        </ul>
+      }
+    }
+  </div>
+</section>
+
+<app-cta-band
+  title="Not sure which one fits?"
+  text="Tell us about your counter, your water supply and how many glasses you wash on a busy night — we recommend the right device and send a quote."
+/>

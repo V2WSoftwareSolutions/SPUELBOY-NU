@@ -1,14 +1,14 @@
 import { describe, expect, it } from 'vitest';
 
-import { NU_ADDONS, NU_PRODUCTS } from './nu-products.data';
+import { NU_ADDONS, NU_OFFICES, NU_PRODUCTS } from './nu-products.data';
 
 /**
  * The landing page is entirely data-driven, so these checks guard the contract
  * the components rely on rather than the copy itself.
  */
 describe('NU_PRODUCTS', () => {
-  it('lists the three devices the storefront sells, the NU® pair first and the Neptun below them', () => {
-    expect(NU_PRODUCTS.map((product) => product.id)).toEqual(['nu-portable', 'nu-built-in', 'neptun-t2000']);
+  it('lists the two 3D devices: the NU® (portable) first and the Neptun below it', () => {
+    expect(NU_PRODUCTS.map((product) => product.id)).toEqual(['nu-portable', 'neptun-t2000']);
   });
 
   it('gives every product a unique slug used as its in-page anchor', () => {
@@ -59,5 +59,14 @@ describe('NU_ADDONS', () => {
       expect(addon.image).toMatch(/^\/addons\/[a-z0-9-]+\.(png|webp)$/);
       expect(addon.alt.length).toBeGreaterThan(0);
     }
+  });
+});
+
+describe('NU_OFFICES', () => {
+  it('gives the German headquarters its phone, e-mail and the international website', () => {
+    const hq = NU_OFFICES.find((office) => office.id === 'germany');
+    expect(hq?.phone).toBe('+49 (0) 202 695 32-0');
+    expect(hq?.email).toBe('info@spuelboy.de');
+    expect(hq?.websiteHref).toBe('https://spuelboy-international.com');
   });
 });

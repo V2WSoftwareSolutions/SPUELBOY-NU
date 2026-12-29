@@ -1,0 +1,45 @@
+<article class="card">
+  <div class="card__media">
+    @if (photo(); as photo) {
+      <img
+        [src]="photo.src"
+        [alt]="photo.alt"
+        [width]="photo.width"
+        [height]="photo.height"
+        loading="lazy"
+        decoding="async"
+      />
+    } @else {
+      <app-catalog-icon [icon]="item().icon" [alt]="item().name" label="Photo coming soon" />
+    }
+    @if (item().device) {
+      <span class="card__badge" title="Interactive 3D view">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Zm0 0v18m8-13.5-8 4.5-8-4.5" /></svg>
+        3D
+      </span>
+    }
+  </div>
+
+  <div class="card__body">
+    <p class="card__eyebrow">{{ item().eyebrow }}</p>
+    @if (level() === 2) {
+      <h2 class="card__name"><a [routerLink]="path()">{{ item().name }}</a></h2>
+    } @else {
+      <h3 class="card__name"><a [routerLink]="path()">{{ item().name }}</a></h3>
+    }
+    <p class="card__tagline">{{ item().tagline }}</p>
+    @if (item().pack) {
+      <p class="card__pack">{{ item().pack }}</p>
+    }
+
+    <div class="card__actions">
+      <span class="card__more" aria-hidden="true">
+        View details
+        <svg viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5" /></svg>
+      </span>
+      <button type="button" class="nu-btn-primary card__quote" (click)="requestQuote()">
+        Request a quote<span class="sr-only"> for {{ item().name }}</span>
+      </button>
+    </div>
+  </div>
+</article>

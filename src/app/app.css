@@ -1,2 +1,11 @@
-/* The shell is intentionally empty: the header, the landing page and the footer
-   each own their own styling, and the design tokens live in src/styles.css. */
+/* The shell only stacks the header, the page and the footer; every part owns
+   its own styling, and the design tokens live in src/styles.css. */
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex: 1;
+}

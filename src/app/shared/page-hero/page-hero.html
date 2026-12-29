@@ -1,0 +1,29 @@
+<section class="hero">
+  <div class="page-container hero__inner">
+    @if (crumbs().length) {
+      <nav aria-label="Breadcrumb">
+        <ol class="crumbs">
+          <li><a routerLink="/">Home</a></li>
+          @for (crumb of crumbs(); track crumb.label; let last = $last) {
+            <li>
+              @if (crumb.path && !last) {
+                <a [routerLink]="crumb.path">{{ crumb.label }}</a>
+              } @else {
+                <span aria-current="page">{{ crumb.label }}</span>
+              }
+            </li>
+          }
+        </ol>
+      </nav>
+    }
+
+    @if (eyebrow()) {
+      <p class="nu-label hero__eyebrow">{{ eyebrow() }}</p>
+    }
+    <h1 class="hero__title">{{ title() }}</h1>
+    @if (lead()) {
+      <p class="hero__lead">{{ lead() }}</p>
+    }
+    <div class="hero__actions"><ng-content /></div>
+  </div>
+</section>

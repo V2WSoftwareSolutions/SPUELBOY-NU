@@ -3,396 +3,166 @@
 }
 
 .footer {
-  scroll-margin-top: 5rem;
-  padding-top: 4rem;
-  border-top: 1px solid var(--color-nu-hairline);
-  background:
-    radial-gradient(90% 70% at 15% 0%, color-mix(in srgb, var(--color-nu-orange) 8%, transparent), transparent 60%),
-    linear-gradient(180deg, var(--color-nu-paper) 0%, var(--color-nu-mist) 100%);
+  padding-top: clamp(2.75rem, 5vw, 4rem);
+  background: var(--color-nu-ink);
+  color: #aab3bb;
 }
 
-/* The form has the top of the footer to itself; the offices moved down
-   into the band. */
 .footer__grid {
   display: grid;
-  gap: 3rem;
-  max-width: 52rem;
-}
-
-.footer__title {
-  margin-top: 0.5rem;
-  font-size: clamp(1.5rem, 2.6vw, 2.1rem);
-  font-weight: 800;
-  line-height: 1.15;
-  color: var(--color-nu-heading);
-  max-width: 22ch;
-}
-
-.footer__lead {
-  margin-top: 0.75rem;
-  max-width: 46ch;
-  line-height: 1.6;
-  color: var(--color-nu-muted);
-}
-
-/* --------------------------------------------------------------------- form */
-
-.form {
-  margin-top: 2rem;
-  display: grid;
-  gap: 1rem;
-}
-
-.form__row {
-  display: grid;
-  gap: 1rem;
+  gap: 2rem;
 }
 
 @media (min-width: 640px) {
-  .form__row {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-/* min-width: 0 lets a grid column shrink below its content — without it a
-   native select, whose intrinsic width is its longest option, pushes a phone
-   layout wider than the screen. */
-.field {
-  display: grid;
-  align-content: start;
-  gap: 0.35rem;
-  min-width: 0;
-}
-
-.field .nu-field {
-  min-width: 0;
-  max-width: 100%;
-}
-
-/* iOS zooms the page into any field set below 16px; on phones the fields
-   simply use that size. */
-@media (max-width: 639px) {
-  .field .nu-field {
-    font-size: 1rem;
-  }
-}
-
-.field label {
-  font-size: 0.8125rem;
-  font-weight: 600;
-  color: var(--color-nu-body);
-}
-
-.field__error {
-  font-size: 0.8125rem;
-  color: var(--color-nu-alert);
-}
-
-.consent {
-  display: flex;
-  gap: 0.6rem;
-  align-items: flex-start;
-  font-size: 0.8125rem;
-  font-weight: 400;
-  line-height: 1.5;
-  color: var(--color-nu-muted);
-}
-
-.consent input {
-  margin-top: 0.2rem;
-  width: 1rem;
-  height: 1rem;
-  accent-color: var(--color-nu-orange);
-}
-
-.form__submit {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-top: 0.5rem;
-}
-
-.form__status:empty {
-  display: none;
-}
-
-/* ------------------------------------------------------------------ notice */
-
-/* One card for both outcomes: a round icon badge, a title with one line under
-   it, and a dismiss button. Colour is the only thing that changes. */
-.notice {
-  --notice-tone: var(--color-nu-leaf);
-  --notice-ink: #4c7314;
-  display: flex;
-  align-items: flex-start;
-  gap: 0.9rem;
-  padding: 1rem 1rem 1rem 1.1rem;
-  border: 1px solid color-mix(in srgb, var(--notice-tone) 45%, transparent);
-  border-left: 4px solid var(--notice-tone);
-  border-radius: 1rem;
-  background: linear-gradient(
-    135deg,
-    color-mix(in srgb, var(--notice-tone) 14%, var(--color-nu-paper)),
-    color-mix(in srgb, var(--notice-tone) 5%, var(--color-nu-paper))
-  );
-  box-shadow: 0 8px 24px rgba(20, 24, 28, 0.06);
-  animation: notice-in 0.3s ease both;
-}
-
-.notice--error {
-  --notice-tone: var(--color-nu-alert);
-  --notice-ink: var(--color-nu-alert);
-}
-
-.notice__badge {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 2.25rem;
-  height: 2.25rem;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--notice-tone) 20%, var(--color-nu-paper));
-  color: var(--notice-ink);
-}
-
-.notice__badge svg {
-  width: 1.25rem;
-  height: 1.25rem;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.notice__body {
-  flex: 1;
-  min-width: 0;
-  padding-top: 0.15rem;
-}
-
-.notice__title {
-  font-size: 0.9375rem;
-  font-weight: 700;
-  color: var(--color-nu-heading);
-}
-
-.notice__text {
-  margin-top: 0.2rem;
-  font-size: 0.875rem;
-  line-height: 1.55;
-  color: var(--color-nu-body);
-}
-
-.notice__close {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 1.75rem;
-  height: 1.75rem;
-  margin: -0.15rem -0.25rem 0 0;
-  border: 0;
-  border-radius: 999px;
-  background: transparent;
-  color: var(--color-nu-muted);
-  cursor: pointer;
-  transition:
-    background 0.2s ease,
-    color 0.2s ease;
-}
-
-.notice__close:hover {
-  background: color-mix(in srgb, var(--notice-tone) 18%, transparent);
-  color: var(--color-nu-heading);
-}
-
-.notice__close svg {
-  width: 1rem;
-  height: 1rem;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  stroke-linecap: round;
-}
-
-@keyframes notice-in {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .notice {
-    animation: none;
-  }
-}
-
-/* --------------------------------------------------------------------- band */
-
-/* The band under the form, edge to edge, in the same orange-to-white wash
-   as the price bars: the logo, one orange button
-   per device that scrolls to it, and both offices side by side. */
-.band {
-  margin-top: 4rem;
-  padding-block: 3rem 1.5rem;
-  border-top: 1px solid color-mix(in srgb, var(--color-nu-orange) 22%, var(--color-nu-hairline));
-  background:
-    radial-gradient(120% 150% at 0% 0%, color-mix(in srgb, var(--color-nu-orange) 18%, transparent), transparent 55%),
-    radial-gradient(90% 130% at 100% 100%, color-mix(in srgb, var(--color-nu-sky) 26%, transparent), transparent 60%),
-    linear-gradient(120deg, var(--color-nu-orange-soft) 0%, var(--color-nu-paper) 52%, var(--color-nu-mist) 100%);
-  color: var(--color-nu-heading);
-}
-
-.band__grid {
-  display: grid;
-  gap: 2.25rem 2rem;
-  align-items: start;
-}
-
-@media (min-width: 640px) {
-  .band__grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .band__logo {
-    grid-column: 1 / -1;
-  }
+  .footer__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .footer__brand { grid-column: 1 / -1; }
 }
 
 @media (min-width: 1024px) {
-  .band__grid {
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, 1.1fr);
-    gap: 3rem;
-  }
-
-  .band__logo {
-    grid-column: auto;
-  }
+  .footer__grid { grid-template-columns: 1.6fr repeat(3, minmax(0, 1fr)); }
+  .footer__brand { grid-column: auto; }
 }
 
-.band__logo {
-  display: block;
-  width: fit-content;
-  text-decoration: none;
-  font-size: 1.15rem;
-  font-weight: 900;
-  color: var(--color-nu-heading);
+.footer__logo {
+  display: inline-block;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.85rem;
+  background: #fff;
 }
 
-.band__logo img {
+.footer__logo img {
   display: block;
-  height: 6.5rem;
+  height: 3.25rem;
   width: auto;
 }
 
-.band__heading {
-  font-size: 0.6875rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
+.footer__claim {
+  margin-top: 1.1rem;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 600;
   text-transform: uppercase;
   color: var(--color-nu-orange);
 }
 
-.band__products ul {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.6rem;
-  margin-top: 1rem;
-}
-
-.band__office .band__heading {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-/* A small flag beside the office badge, drawn inline so it looks the same on
-   every platform. */
-.band__flag {
-  flex: none;
-  display: block;
-  width: 1.35rem;
-  height: 0.9rem;
-  border-radius: 0.2rem;
-  overflow: hidden;
-  box-shadow: 0 0 0 1px var(--color-nu-hairline);
-}
-
-.band__flag svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-.band__office {
-  font-style: normal;
+.footer__text {
+  margin-top: 0.4rem;
+  max-width: 34ch;
+  font-size: 0.9rem;
   line-height: 1.6;
 }
 
-.band__office-name {
-  margin-top: 1rem;
-  margin-bottom: 0.35rem;
+.footer__heading,
+.office__badge {
+  font-size: 0.75rem;
   font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #fff;
 }
 
-.band__office span {
-  display: block;
-}
-
-/* WhatsApp and e-mail under the Indian address, each with its icon. */
-.band__links {
+.footer__menu ul {
   display: grid;
-  gap: 0.5rem;
+  gap: 0.55rem;
   margin-top: 0.9rem;
-  padding-top: 0.9rem;
-  border-top: 1px solid var(--color-nu-hairline);
 }
 
-.band__link {
-  display: inline-flex;
+.footer__menu a,
+.office__links a {
+  font-size: 0.9rem;
+  color: #c3cad1;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.footer__menu a:hover,
+.office__links a:hover {
+  color: var(--color-nu-orange);
+}
+
+.footer__offices {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 2.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+@media (min-width: 768px) {
+  .footer__offices { grid-template-columns: 1fr 1fr; }
+}
+
+.office {
+  padding: 1.25rem 1.35rem;
+  border-radius: var(--radius-nu);
+  background: var(--color-nu-ink-soft);
+  font-style: normal;
+}
+
+.office__badge {
+  display: flex;
   align-items: center;
   gap: 0.55rem;
-  color: var(--color-nu-body);
-  text-decoration: none;
 }
 
-.band__link span {
-  display: inline;
+.office__flag svg {
+  display: block;
+  width: 1.5rem;
+  height: 1rem;
+  border-radius: 2px;
 }
 
-.band__link:hover {
-  color: var(--color-nu-orange);
-  text-decoration: underline;
+.office__name {
+  margin-top: 0.7rem;
+  font-weight: 700;
+  color: #fff;
 }
 
-.band__link svg {
-  flex: none;
-  width: 1.2rem;
-  height: 1.2rem;
+.office__lines {
+  margin-top: 0.25rem;
+  font-size: 0.875rem;
+  line-height: 1.6;
 }
 
-.band__link--whatsapp svg {
-  fill: #25d366;
+.office__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  margin-top: 0.75rem;
 }
 
-.band__link--email svg {
+.office__links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.ico {
+  width: 1.05rem;
+  height: 1.05rem;
   fill: none;
   stroke: var(--color-nu-orange);
   stroke-width: 1.8;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+}
+
+.ico--wa {
+  fill: #25d366;
+  stroke: none;
 }
 
 .footer__bottom {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem 1.5rem;
   justify-content: space-between;
+  gap: 0.5rem 2rem;
   margin-top: 2.5rem;
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--color-nu-hairline);
-  font-size: 0.75rem;
-  color: var(--color-nu-muted);
+  padding-block: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 0.8125rem;
+  color: #87919a;
+}
+
+/* Room under the last line for the floating WhatsApp button. */
+.footer__bottom {
+  padding-bottom: 5.5rem;
 }

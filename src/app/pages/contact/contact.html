@@ -1,0 +1,108 @@
+<app-page-hero
+  eyebrow="Contact us"
+  title="Talk to SPÜLBOY® India"
+  lead="Questions, a demo at your venue, spare parts or becoming a dealer — write to us, call or WhatsApp. We answer within one working day."
+  [crumbs]="[{ label: 'Contact us' }]"
+/>
+
+<section class="section">
+  <div class="page-container contact">
+    <!-- Quick actions -->
+    <ul class="quick">
+      <li>
+        <a class="quick__card" [href]="'tel:' + india.phoneHref">
+          <span class="quick__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2" /></svg>
+          </span>
+          <span class="quick__label">Call us</span>
+          <span class="quick__value">{{ india.phone }}</span>
+        </a>
+      </li>
+      @if (whatsapp) {
+        <li>
+          <a class="quick__card quick__card--wa" [href]="whatsapp" target="_blank" rel="noopener">
+            <span class="quick__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z" /><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5" /></svg>
+            </span>
+            <span class="quick__label">WhatsApp</span>
+            <span class="quick__value">{{ india.phone }}</span>
+          </a>
+        </li>
+      }
+      <li>
+        <a class="quick__card" [href]="'mailto:' + india.email">
+          <span class="quick__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg>
+          </span>
+          <span class="quick__label">E-mail</span>
+          <!-- Wraps only after the @ when the card is narrow. -->
+          <span class="quick__value">{{ emailUser }}&#64;<wbr />{{ emailDomain }}</span>
+        </a>
+      </li>
+    </ul>
+
+    <div class="contact__grid">
+      <!-- Enquiry form -->
+      <section class="contact__form" aria-labelledby="contact-title">
+        <p class="nu-label">Enquiry form</p>
+        <h2 class="section-title" id="contact-title">Send us a message</h2>
+        <p class="contact__lead">For a price on a specific product, use “Request a quote” on its page — it asks for the quantity and city we need.</p>
+        <app-contact-form />
+      </section>
+
+      <!-- Office and map -->
+      <aside class="contact__side" aria-label="Our offices">
+        <address class="office">
+          <p class="office__badge">
+            <svg viewBox="0 0 30 20" aria-hidden="true" class="flag">
+              <rect width="30" height="20" fill="#ff9933" />
+              <rect y="6.67" width="30" height="6.67" fill="#fff" />
+              <rect y="13.33" width="30" height="6.67" fill="#138808" />
+              <circle cx="15" cy="10" r="2.6" fill="none" stroke="#000080" stroke-width="0.7" />
+            </svg>
+            {{ india.badge }}
+          </p>
+          <p class="office__name">{{ india.name }}</p>
+          @for (line of india.lines; track line) {
+            <span class="office__line">{{ line }}</span>
+          }
+          <p class="office__web"><a class="text-link" [href]="india.websiteHref">{{ india.website }}</a></p>
+        </address>
+
+        <div class="map">
+          <iframe
+            [src]="mapEmbed"
+            title="Map: SPÜLBOY® India office in Ganga Nagar, Bengaluru"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+        </div>
+        <a class="nu-btn-ghost map__link" [href]="mapHref" target="_blank" rel="noopener">Open in Google Maps</a>
+
+        @if (germany) {
+          <address class="office office--muted">
+            <p class="office__badge">
+              <svg viewBox="0 0 30 20" aria-hidden="true" class="flag">
+                <rect width="30" height="6.67" fill="#000" />
+                <rect y="6.67" width="30" height="6.67" fill="#dd0000" />
+                <rect y="13.33" width="30" height="6.67" fill="#ffce00" />
+              </svg>
+              {{ germany.badge }}
+            </p>
+            <p class="office__name">{{ germany.name }}</p>
+            @for (line of germany.lines; track line) {
+              <span class="office__line">{{ line }}</span>
+            }
+            @if (germany.phone) {
+              <p class="office__web"><a class="text-link" [href]="'tel:' + germany.phoneHref">{{ germany.phone }}</a></p>
+            }
+            @if (germany.email) {
+              <p class="office__web"><a class="text-link" [href]="'mailto:' + germany.email">{{ germany.email }}</a></p>
+            }
+            <p class="office__web"><a class="text-link" [href]="germany.websiteHref" target="_blank" rel="noopener">{{ germany.website }}</a></p>
+          </address>
+        }
+      </aside>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,255 @@
+<dialog
+  #dialog
+  class="dialog"
+  aria-labelledby="quote-title"
+  (close)="onNativeClose()"
+  (click)="onBackdropClick($event)"
+>
+  <div class="panel">
+    <header class="panel__head">
+      <div>
+        <p class="nu-label">Request a quote</p>
+        <h2 class="panel__title" id="quote-title">
+          @if (state() === 'sent') {
+            Thank you!
+          } @else if (state() === 'whatsapp') {
+            Almost done
+          } @else if (productName()) {
+            {{ productName() }}
+          } @else {
+            Tell us what you need
+          }
+        </h2>
+      </div>
+      <button type="button" class="panel__close" (click)="close()">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7 10 10M17 7 7 17" /></svg>
+        <span class="sr-only">Close</span>
+      </button>
+    </header>
+
+    @if (state() === 'sent') {
+      <div class="done" role="status">
+        <span class="done__badge" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="m6 12.5 4 4 8-9" /></svg>
+        </span>
+        <p class="done__lead">Your request is with our team in Bengaluru. We reply with a quote within one working day.</p>
+        @if (reference()) {
+          <p class="done__ref">Reference <strong>{{ reference() }}</strong></p>
+        }
+        <p class="done__note">A confirmation is on its way to {{ sentTo() }}.</p>
+        <div class="done__actions">
+          <button type="button" class="nu-btn-primary" (click)="close()">Continue browsing</button>
+          <a class="nu-btn-ghost" [href]="followUp()" target="_blank" rel="noopener">WhatsApp us</a>
+        </div>
+      </div>
+    } @else if (state() === 'whatsapp') {
+      <div class="done" role="status">
+        <span class="done__badge done__badge--wa" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z" /></svg>
+        </span>
+        <p class="done__lead">WhatsApp has opened with your request typed in. Press <strong>Send</strong> in WhatsApp to deliver it to {{ whatsappNumber }}.</p>
+        <p class="done__note">Nothing opened? Your browser may have blocked the new window — use the button below.</p>
+        <div class="done__actions">
+          <a class="wa-btn" [href]="whatsappSent()" target="_blank" rel="noopener">Open WhatsApp again</a>
+          <button type="button" class="nu-btn-ghost" (click)="close()">Close</button>
+        </div>
+      </div>
+    } @else {
+      <form class="form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+        <p class="form__intro">
+          Add the quantity and your details, then send the request by e-mail (you get a copy) or straight to our
+          WhatsApp. Fields marked * are required.
+        </p>
+
+        <div class="row row--product" [class.row--stack]="!productName()">
+          <div class="field">
+            @if (productName()) {
+              <span class="field__label" id="quote-product-label">Product</span>
+              <p class="product-chip" aria-describedby="quote-product-label">{{ productName() }}</p>
+            } @else {
+              <fieldset class="choices">
+                <legend class="field__label">What would you like a quote for? <span aria-hidden="true">*</span></legend>
+                <div class="choices__row">
+                  @for (option of productOptions; track option.value) {
+                    <label class="choice">
+                      <input type="radio" formControlName="productSlug" [value]="option.value" />
+                      <span>{{ option.label }}</span>
+                    </label>
+                  }
+                </div>
+              </fieldset>
+              @if (invalid('productSlug')) {
+                <p class="field__error">Please choose one.</p>
+              }
+            }
+          </div>
+
+          <div class="field field--qty">
+            <label for="quote-quantity">Quantity <span aria-hidden="true">*</span></label>
+            <div class="qty">
+              <button type="button" class="qty__btn" (click)="stepQuantity(-1)" aria-label="One less">−</button>
+              <input
+                id="quote-quantity"
+                class="nu-field qty__input"
+                type="number"
+                inputmode="numeric"
+                [min]="limits.quantityMin"
+                [max]="limits.quantityMax"
+                formControlName="quantity"
+                [attr.data-autofocus]="productName() ? '' : null"
+                [attr.aria-invalid]="invalid('quantity')"
+              />
+              <button type="button" class="qty__btn" (click)="stepQuantity(1)" aria-label="One more">+</button>
+            </div>
+            @if (invalid('quantity')) {
+              <p class="field__error">1 to 9999, please.</p>
+            }
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="quote-name">Name <span aria-hidden="true">*</span></label>
+            <input
+              id="quote-name"
+              class="nu-field"
+              type="text"
+              autocomplete="name"
+              [maxlength]="limits.name"
+              formControlName="name"
+              (input)="sanitize('name', $event)"
+              [attr.aria-invalid]="invalid('name')"
+              [attr.aria-describedby]="invalid('name') ? 'quote-name-error' : null"
+            />
+            @if (invalid('name')) {
+              <p class="field__error" id="quote-name-error">Please tell us your name.</p>
+            }
+          </div>
+          <div class="field">
+            <label for="quote-company">Company</label>
+            <input
+              id="quote-company"
+              class="nu-field"
+              type="text"
+              autocomplete="organization"
+              [maxlength]="limits.company"
+              formControlName="company"
+            />
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="quote-city">City <span aria-hidden="true">*</span></label>
+            <input
+              id="quote-city"
+              class="nu-field"
+              type="text"
+              autocomplete="address-level2"
+              [maxlength]="limits.city"
+              formControlName="city"
+              (input)="sanitize('city', $event)"
+              [attr.aria-invalid]="invalid('city')"
+              [attr.aria-describedby]="invalid('city') ? 'quote-city-error' : null"
+            />
+            @if (invalid('city')) {
+              <p class="field__error" id="quote-city-error">Which city should we deliver to?</p>
+            }
+          </div>
+          <div class="field">
+            <label for="quote-phone">Phone <span aria-hidden="true">*</span></label>
+            <div class="phone">
+              <span class="phone__prefix" aria-hidden="true">+91</span>
+              <input
+                id="quote-phone"
+                class="nu-field phone__input"
+                type="tel"
+                autocomplete="tel-national"
+                inputmode="numeric"
+                maxlength="10"
+                formControlName="phone"
+                (input)="sanitize('phone', $event)"
+                [attr.aria-invalid]="invalid('phone')"
+                [attr.aria-describedby]="invalid('phone') ? 'quote-phone-error' : null"
+              />
+            </div>
+            @if (invalid('phone')) {
+              <p class="field__error" id="quote-phone-error">A 10-digit mobile number, please.</p>
+            }
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="quote-email">E-mail <span aria-hidden="true">*</span></label>
+          <input
+            id="quote-email"
+            class="nu-field"
+            type="email"
+            autocomplete="email"
+            inputmode="email"
+            [maxlength]="limits.email"
+            formControlName="email"
+            [attr.aria-invalid]="invalid('email')"
+            [attr.aria-describedby]="invalid('email') ? 'quote-email-error' : null"
+          />
+          @if (invalid('email')) {
+            <p class="field__error" id="quote-email-error">Please enter a valid e-mail address.</p>
+          }
+        </div>
+
+        <div class="field">
+          <label for="quote-message">Message</label>
+          <textarea
+            id="quote-message"
+            class="nu-field"
+            rows="3"
+            [maxlength]="limits.message"
+            formControlName="message"
+            placeholder="Venue type, counter size, delivery date…"
+          ></textarea>
+        </div>
+
+        <!-- Honeypot: off-screen and skipped by keyboard and screen readers. -->
+        <div class="hp" aria-hidden="true">
+          <label for="quote-website">Website</label>
+          <input id="quote-website" type="text" tabindex="-1" autocomplete="off" formControlName="website" />
+        </div>
+
+        <div class="field">
+          <label class="consent">
+            <input type="checkbox" formControlName="consent" [attr.aria-invalid]="invalid('consent')" />
+            <span>
+              I agree that SPÜLBOY® India may use my details to answer this request and contact me about it.
+              <span aria-hidden="true">*</span>
+            </span>
+          </label>
+          @if (invalid('consent')) {
+            <p class="field__error">Please confirm this to continue.</p>
+          }
+        </div>
+
+        <div class="form__status" role="status" aria-live="polite">
+          @if (state() === 'error') {
+            <p class="alert">Please check the highlighted fields.</p>
+          } @else if (state() === 'failed') {
+            <p class="alert">
+              Your request could not be sent by e-mail just now. Send it on WhatsApp instead, or call us on
+              {{ office.phone }}.
+            </p>
+          }
+        </div>
+
+        <div class="form__actions">
+          <button type="submit" class="nu-btn-primary nu-btn-lg" [disabled]="state() === 'sending'">
+            {{ state() === 'sending' ? 'Sending…' : 'Send by e-mail' }}
+          </button>
+          <button type="button" class="wa-btn nu-btn-lg" (click)="sendWhatsapp()">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z" /></svg>
+            Send via WhatsApp
+          </button>
+          <button type="button" class="nu-btn-ghost nu-btn-lg form__cancel" (click)="close()">Cancel</button>
+        </div>
+      </form>
+    }
+  </div>
+</dialog>

@@ -1,17 +1,59 @@
 <header class="header">
   <div class="page-container header__inner">
-    <!-- The official SPÜLBOY® ORIGINAL artwork, served from public/ -->
-    <a class="logo" href="#top" aria-label="SPÜLBOY® ORIGINAL — back to the top of the page">
+    <a class="logo" routerLink="/" aria-label="SPÜLBOY® ORIGINAL — home">
       <img src="/spulboy-logo.png" alt="SPÜLBOY ORIGINAL" width="760" height="433" />
     </a>
 
-    <!-- Primary navigation; below 1024px it collapses into the menu button -->
     <nav class="nav" id="primary-navigation" [class.nav--open]="menuOpen()" aria-label="Primary">
-      <ul>
-        @for (link of links; track link.href) {
-          <li><a [href]="link.href" (click)="closeAll()">{{ link.label }}</a></li>
+      <ul class="nav__list">
+        @for (group of groups; track group.id) {
+          <li
+            class="nav__item"
+            [class.nav__item--active]="activeGroup() === group.id"
+            [class.nav__item--open]="openGroup() === group.id"
+            (mouseenter)="hover(group.id)"
+            (mouseleave)="hover(null)"
+          >
+            @if (group.children.length) {
+              <button
+                type="button"
+                class="nav__top"
+                [attr.aria-expanded]="openGroup() === group.id"
+                [attr.aria-controls]="'menu-' + group.id"
+                (click)="toggleGroup(group.id)"
+              >
+                {{ group.label }}
+                <svg class="nav__chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+              </button>
+              <div class="dropdown" [id]="'menu-' + group.id">
+                <ul>
+                  @for (link of group.children; track link.path) {
+                    <li>
+                      <a
+                        class="dropdown__link"
+                        [routerLink]="link.path"
+                        routerLinkActive="dropdown__link--active"
+                        ariaCurrentWhenActive="page"
+                      >
+                        <span class="dropdown__label">{{ link.label }}</span>
+                        @if (link.hint) {
+                          <span class="dropdown__hint">{{ link.hint }}</span>
+                        }
+                      </a>
+                    </li>
+                  }
+                </ul>
+              </div>
+            } @else {
+              <a class="nav__top" [routerLink]="group.path" ariaCurrentWhenActive="page" routerLinkActive>
+                {{ group.label }}
+              </a>
+            }
+          </li>
         }
       </ul>
+
+      <button type="button" class="nu-btn-primary nav__cta" (click)="requestQuote()">Request a quote</button>
     </nav>
 
     <button

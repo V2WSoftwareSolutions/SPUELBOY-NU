@@ -1,0 +1,36 @@
+<app-page-hero
+  eyebrow="Shop"
+  title="The SPÜLBOY® range"
+  lead="Every device, consumable and spare part we supply in India. See the devices in 3D and in real pictures, and request a quote for any product — we reply within one working day."
+  [crumbs]="[{ label: 'Shop' }]"
+/>
+
+@for (group of lines; track group.line.id; let odd = $odd) {
+  <section class="section" [class.section--tint]="odd" [attr.aria-labelledby]="group.line.id + '-title'">
+    <div class="page-container">
+      <div class="section-head" style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem">
+        <div>
+          <p class="nu-label">{{ group.line.eyebrow }}</p>
+          <h2 class="section-title" [id]="group.line.id + '-title'">{{ group.line.name }}</h2>
+          <p class="section-lead">{{ group.line.lead }}</p>
+        </div>
+        <a class="nu-btn-ghost" [routerLink]="'/shop/' + group.line.id">All {{ group.line.name }} →</a>
+      </div>
+      @if (group.line.id === 'consumables') {
+        <ul class="grid-auto" style="--min: 240px">
+          @for (item of group.items; track item.slug) {
+            <li><app-product-card [item]="item" /></li>
+          }
+        </ul>
+      } @else {
+        <ul class="grid-auto" style="--min: 340px">
+          @for (item of group.items; track item.slug) {
+            <li><app-device-feature [item]="item" /></li>
+          }
+        </ul>
+      }
+    </div>
+  </section>
+}
+
+<app-cta-band />

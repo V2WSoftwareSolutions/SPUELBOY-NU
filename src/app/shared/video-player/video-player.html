@@ -1,0 +1,18 @@
+<div class="player">
+  @if (playing()) {
+    <iframe
+      [src]="embed()"
+      [title]="title()"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+      allowfullscreen
+    ></iframe>
+  } @else {
+    <button type="button" class="poster" (click)="playing.set(true)">
+      <img [src]="poster()" alt="" loading="lazy" decoding="async" width="480" height="360" />
+      <span class="play" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5Z" /></svg>
+      </span>
+      <span class="sr-only">Play video: {{ title() }}</span>
+    </button>
+  }
+</div>

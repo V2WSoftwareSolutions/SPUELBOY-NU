@@ -1,0 +1,38 @@
+:host { display: block; }
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+}
+
+.tabs__link {
+  padding: 0.6rem 1.15rem;
+  border-radius: 999px;
+  border: 1px solid var(--color-nu-hairline);
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--color-nu-body);
+  text-decoration: none;
+  transition: border-color 0.2s ease;
+}
+
+.tabs__link:hover { border-color: var(--color-nu-orange); }
+
+.tabs__link--on {
+  border-color: var(--color-nu-ink);
+  background: var(--color-nu-ink);
+  color: #fff;
+}
+
+.group-title {
+  margin: 2.5rem 0 1.25rem;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--color-nu-heading);
+}
+
+.group-title:first-of-type { margin-top: 0; }

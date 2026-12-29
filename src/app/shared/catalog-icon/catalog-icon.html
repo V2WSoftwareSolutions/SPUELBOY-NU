@@ -1,0 +1,55 @@
+<svg class="art" viewBox="0 0 120 120" aria-hidden="true">
+  <ellipse class="shadow" cx="60" cy="104" rx="38" ry="5" />
+  @switch (icon()) {
+    @case ('device') {
+      <!-- A two-basin glass washer: rinsing cone left, brush pot right -->
+      <path class="body" d="M22 44h76l-5 54a6 6 0 0 1-6 5H33a6 6 0 0 1-6-5Z" />
+      <rect class="lid" x="17" y="34" width="86" height="12" rx="6" />
+      <ellipse class="hole" cx="42" cy="40" rx="14" ry="3.6" />
+      <ellipse class="hole" cx="78" cy="40" rx="14" ry="3.6" />
+      <path class="accent" d="M42 37v-9" />
+      <path class="bristle" d="M71 36l-3-7M76 36l-1-8M81 36l1-8M86 36l3-7" />
+      <path class="stroke" d="M30 60h60" />
+    }
+    @case ('tabs') {
+      <rect class="body" x="34" y="30" width="52" height="68" rx="6" />
+      <rect class="lid" x="31" y="22" width="58" height="12" rx="4" />
+      <rect class="label" x="34" y="50" width="52" height="26" />
+      <circle class="tab" cx="24" cy="96" r="8" />
+      <circle class="tab" cx="96" cy="96" r="8" />
+    }
+    @case ('powder') {
+      <rect class="body" x="36" y="34" width="48" height="64" rx="7" />
+      <rect class="lid lid--dark" x="40" y="22" width="40" height="14" rx="4" />
+      <rect class="label" x="36" y="52" width="48" height="24" />
+      <path class="heap" d="M84 100c4-10 10-14 16-14s10 6 12 14Z" />
+    }
+    @case ('brush') {
+      <rect class="lid lid--dark" x="54" y="66" width="12" height="34" rx="4" />
+      <g class="bristle">
+        @for (angle of [0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330]; track angle) {
+          <path d="M60 46v-24" [attr.transform]="'rotate(' + angle + ' 60 46)'" />
+        }
+      </g>
+      <circle class="tab" cx="60" cy="46" r="6" />
+    }
+    @case ('valve') {
+      <path class="body" d="M44 100V62h32v38" />
+      <path class="accent-fill" d="M50 62 60 24l10 38Z" />
+      <rect class="lid lid--dark" x="54" y="18" width="12" height="9" rx="3" />
+      <path class="stroke" d="M36 100h48" />
+    }
+    @case ('hose') {
+      <path class="hose" d="M20 92c22 0 16-50 40-50s18 50 40 50" />
+      <rect class="lid lid--dark" x="10" y="84" width="16" height="16" rx="3" />
+      <rect class="accent-fill" x="94" y="84" width="16" height="16" rx="3" />
+    }
+    @case ('ring') {
+      <ellipse class="ring" cx="60" cy="66" rx="38" ry="16" />
+      <ellipse class="hole" cx="60" cy="64" rx="26" ry="9" />
+    }
+  }
+</svg>
+@if (label()) {
+  <span class="note">{{ label() }}</span>
+}

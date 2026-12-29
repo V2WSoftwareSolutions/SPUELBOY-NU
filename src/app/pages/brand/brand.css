@@ -1,0 +1,365 @@
+/* Shared by the four Brand pages. */
+:host { display: block; }
+
+/* ------------------------------------------------------------- facts */
+.facts {
+  display: grid;
+  gap: 1px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  overflow: hidden;
+  border-radius: var(--radius-nu);
+  border: 1px solid var(--color-nu-hairline);
+  background: var(--color-nu-hairline);
+}
+
+@media (min-width: 900px) { .facts { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+.fact {
+  padding: 1.5rem;
+  background: var(--color-nu-paper);
+}
+
+.fact__value {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3vw, 2.25rem);
+  font-weight: 600;
+  color: var(--color-nu-orange);
+}
+
+.fact__label {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.875rem;
+  color: var(--color-nu-muted);
+}
+
+/* ---------------------------------------------------------- timeline */
+.timeline {
+  position: relative;
+  display: grid;
+  gap: 1.25rem;
+  padding-left: 2.25rem;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 0.6rem;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  width: 2px;
+  background: linear-gradient(var(--color-nu-orange), var(--color-nu-hairline));
+}
+
+.milestone {
+  position: relative;
+  padding: 1.35rem 1.5rem;
+  border-radius: var(--radius-nu);
+  border: 1px solid var(--color-nu-hairline);
+  background: var(--color-nu-paper);
+}
+
+.milestone::before {
+  content: '';
+  position: absolute;
+  left: -2.05rem;
+  top: 1.6rem;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 999px;
+  background: var(--color-nu-paper);
+  border: 3px solid var(--color-nu-orange);
+}
+
+@media (min-width: 900px) {
+  .timeline { padding-left: 0; grid-template-columns: 1fr 1fr; gap: 1.5rem 4rem; }
+  .timeline::before { left: 50%; transform: translateX(-1px); }
+  .milestone:nth-child(even) { transform: translateY(3.5rem); }
+  .milestone::before { left: auto; right: -2.55rem; }
+  .milestone:nth-child(even)::before { right: auto; left: -2.55rem; }
+  .timeline { padding-bottom: 3.5rem; }
+}
+
+.milestone__marker {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-nu-orange);
+}
+
+.milestone__title {
+  margin-top: 0.35rem;
+  font-size: 1.125rem;
+  font-weight: 800;
+  color: var(--color-nu-heading);
+}
+
+.milestone__text {
+  margin-top: 0.45rem;
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: var(--color-nu-body);
+}
+
+/* ------------------------------------------------------------ pillars */
+.pillars {
+  display: grid;
+  gap: 1.25rem;
+}
+
+@media (min-width: 760px) { .pillars { grid-template-columns: 1fr 1fr; } }
+
+.pillar {
+  position: relative;
+  overflow: hidden;
+  padding: 1.75rem;
+  border-radius: var(--radius-nu);
+  border: 1px solid var(--color-nu-hairline);
+  background: var(--color-nu-paper);
+}
+
+.pillar__index {
+  position: absolute;
+  right: 1.25rem;
+  top: 0.5rem;
+  font-family: var(--font-display);
+  font-size: 4.5rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--color-nu-orange-soft);
+}
+
+.pillar__label {
+  position: relative;
+  display: inline-block;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  background: var(--color-nu-ink);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+.pillar__title {
+  position: relative;
+  margin-top: 0.9rem;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--color-nu-heading);
+}
+
+.pillar__text {
+  position: relative;
+  margin-top: 0.5rem;
+  line-height: 1.7;
+  color: var(--color-nu-body);
+}
+
+/* --------------------------------------------------------- split block */
+.split {
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+}
+
+@media (min-width: 960px) { .split { grid-template-columns: 1fr 1fr; gap: 4rem; } }
+
+.quote {
+  padding: clamp(1.75rem, 4vw, 2.75rem);
+  border-radius: calc(var(--radius-nu) + 0.25rem);
+  background: var(--color-nu-ink);
+}
+
+.quote__text {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  font-weight: 500;
+  line-height: 1.2;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+.quote__text em {
+  font-style: normal;
+  color: var(--color-nu-orange);
+}
+
+.quote__by {
+  margin-top: 1rem;
+  font-size: 0.875rem;
+  color: #aab3bb;
+}
+
+.numbered {
+  display: grid;
+  gap: 1rem;
+  counter-reset: item;
+}
+
+.numbered li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0 1rem;
+  counter-increment: item;
+}
+
+.numbered li::before {
+  content: counter(item, decimal-leading-zero);
+  grid-row: span 2;
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--color-nu-orange);
+}
+
+.numbered h3 {
+  font-weight: 700;
+  color: var(--color-nu-heading);
+}
+
+.numbered p {
+  margin-top: 0.25rem;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--color-nu-body);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.chips li {
+  padding: 0.6rem 1.1rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #fff;
+}
+
+/* -------------------------------------------------------------- people */
+/*
+ * Cards stack photo-over-text on phones and turn side-by-side (photo left)
+ * from 640px: one per row on tablets, two per row from 1024px.
+ */
+.team {
+  display: grid;
+  gap: 1.25rem;
+}
+
+@media (min-width: 1024px) {
+  .team { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.person {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-nu);
+  border: 1px solid var(--color-nu-hairline);
+  background: var(--color-nu-paper);
+}
+
+.person__photo {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  aspect-ratio: 1 / 1;
+  background: var(--color-nu-mist);
+}
+
+.person__photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 25%;
+}
+
+/* No portrait yet: a quiet tinted tile with the initials, not a big orange block. */
+.person__photo--initials {
+  aspect-ratio: 5 / 2;
+  background: var(--color-nu-orange-soft);
+}
+
+.person__initials {
+  display: grid;
+  place-items: center;
+  width: 4.5rem;
+  height: 4.5rem;
+  border-radius: 50%;
+  border: 2px solid var(--color-nu-orange);
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--color-nu-orange-deep);
+  background: var(--color-nu-paper);
+}
+
+.person__body { padding: 1.35rem; }
+
+@media (min-width: 640px) {
+  .person { flex-direction: row; }
+
+  .person__photo,
+  .person__photo--initials {
+    width: 12rem;
+    aspect-ratio: auto;
+    min-height: 12rem;
+  }
+
+  .person__body { align-self: center; padding: 1.5rem 1.6rem; }
+}
+
+@media (min-width: 1280px) {
+  .person__photo,
+  .person__photo--initials { width: 13.5rem; min-height: 13.5rem; }
+}
+
+.person__name {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--color-nu-heading);
+}
+
+.person__role {
+  margin-top: 0.2rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-nu-orange);
+}
+
+.person__bio {
+  margin-top: 0.7rem;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--color-nu-body);
+}
+
+.person__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.25rem;
+  margin-top: 0.85rem;
+}
+
+.quote__text--long {
+  margin-top: 0.75rem;
+  font-size: clamp(1.2rem, 2.1vw, 1.55rem);
+  line-height: 1.3;
+}
