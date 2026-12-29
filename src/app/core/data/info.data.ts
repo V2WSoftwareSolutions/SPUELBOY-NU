@@ -37,7 +37,7 @@ export const FAQ_GROUPS: FaqGroup[] = [
     items: [
       {
         q: 'What do I need to run a SPÜLBOY®?',
-        a: 'A cold-water tap with at least 2 bar of pressure, the right connection and — depending on the model — a sink. The NU® PORTABLE needs no sink at all: its drain hose goes to any water outlet.',
+        a: 'A cold-water tap with at least 2 bar of pressure, the right connection and — depending on the model — a sink. The portable NU® versions and the Twin-Go T portable need no sink at all: their drain hose goes to any water outlet.',
       },
       {
         q: 'What water pressure is right?',
@@ -49,7 +49,7 @@ export const FAQ_GROUPS: FaqGroup[] = [
       },
       {
         q: 'Can the NU® be built into my counter?',
-        a: 'Yes. The NU® BUILT-IN hangs into a cut-out of about 379 × 250 mm made with the supplied template and needs at least 293 mm of depth below the worktop. Custom built-in versions are available on request.',
+        a: 'Yes. Built in, the NU® hangs into a cut-out of about 379 × 250 mm made with the supplied template and needs at least 293 mm of depth below the worktop. Custom built-in versions are available on request.',
       },
     ],
   },
@@ -104,14 +104,14 @@ export const VIDEOS: VideoItem[] = [
     id: 'Cbth9lRYjVE',
     title: 'SPÜLBOY NU® — manual',
     text: 'Everything about the NU®: set-up, the four-step wash and daily care.',
-    product: 'nu-portable',
+    product: 'nu-standard',
     languages: 'Also available in Hindi, German, French, Spanish and more',
   },
   {
     id: 'IefycQYpEv0',
     title: 'SPÜLBOY NU® — how to connect and use',
     text: 'Connecting the NU® to the water supply and washing your first glass.',
-    product: 'nu-portable',
+    product: 'nu-standard',
   },
   {
     id: 'VAQq4S6-iVM',

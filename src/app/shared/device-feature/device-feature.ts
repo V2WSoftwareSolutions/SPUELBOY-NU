@@ -6,10 +6,12 @@ import { CatalogItem } from '../../core/models/site.model';
 import { QuoteService } from '../../core/services/quote.service';
 import { CatalogIconTile } from '../catalog-icon/catalog-icon';
 
+const MAX_HIGHLIGHTS = 3;
+
 /**
- * A device presented large: its picture beside the name, tagline, summary,
- * highlights and the two calls to action. Used for the devices on the Shop
- * pages, where a small card would leave the page empty.
+ * A device card for the Shop pages: picture, name, tagline, a short summary,
+ * the first few highlights and the two calls to action. The full text lives
+ * on the product page.
  */
 @Component({
   selector: 'app-device-feature',
@@ -17,17 +19,16 @@ import { CatalogIconTile } from '../catalog-icon/catalog-icon';
   templateUrl: './device-feature.html',
   styleUrl: './device-feature.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { '[class.compact]': 'compact()' },
 })
 export class DeviceFeature {
   private readonly quotes = inject(QuoteService);
 
   readonly item = input.required<CatalogItem>();
-  /** Stacks the picture above the copy, for two features side by side. */
-  readonly compact = input(false);
 
   protected readonly path = computed(() => itemPath(this.item()));
   protected readonly photo = computed(() => this.item().gallery[0] ?? null);
+  /** Only the first few; the product page lists them all. */
+  protected readonly highlights = computed(() => this.item().highlights.slice(0, MAX_HIGHLIGHTS));
 
   protected requestQuote(): void {
     const { slug, name } = this.item();

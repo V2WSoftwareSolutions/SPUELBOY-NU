@@ -163,6 +163,7 @@
 .office__line { line-height: 1.6; }
 
 .office__web { margin-top: 0.75rem; }
+.office__web + .office__web { margin-top: 0.25rem; }
 
 .office:not(.office--muted) .text-link { color: var(--color-nu-orange); }
 

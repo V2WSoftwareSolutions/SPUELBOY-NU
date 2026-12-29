@@ -93,6 +93,12 @@
             @for (line of germany.lines; track line) {
               <span class="office__line">{{ line }}</span>
             }
+            @if (germany.phone) {
+              <p class="office__web"><a class="text-link" [href]="'tel:' + germany.phoneHref">{{ germany.phone }}</a></p>
+            }
+            @if (germany.email) {
+              <p class="office__web"><a class="text-link" [href]="'mailto:' + germany.email">{{ germany.email }}</a></p>
+            }
             <p class="office__web"><a class="text-link" [href]="germany.websiteHref" target="_blank" rel="noopener">{{ germany.website }}</a></p>
           </address>
         }

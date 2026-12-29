@@ -55,11 +55,20 @@ export const routes: Routes = [
     title: 'Classic Line' + SUFFIX,
   },
   {
+    path: 'shop/nu-on-tour',
+    loadComponent: () => import('./pages/shop/line/line').then((m) => m.LinePage),
+    data: { line: 'nu-on-tour' },
+    title: 'NU on Tour®' + SUFFIX,
+  },
+  {
     path: 'shop/consumables',
     loadComponent: () => import('./pages/shop/line/line').then((m) => m.LinePage),
     data: { line: 'consumables' },
     title: 'Consumables & spares' + SUFFIX,
   },
+  // Old links: the NU® PORTABLE and NU® BUILT-IN pages were replaced by the NU® standard.
+  { path: 'shop/nu-line/nu-portable', redirectTo: '/shop/nu-line/nu-standard' },
+  { path: 'shop/nu-line/nu-built-in', redirectTo: '/shop/nu-line/nu-standard' },
   {
     path: 'shop/:line/:slug',
     loadComponent: () => import('./pages/shop/product/product').then((m) => m.ProductPage),

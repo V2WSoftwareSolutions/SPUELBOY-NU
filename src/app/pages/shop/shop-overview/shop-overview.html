@@ -23,9 +23,9 @@
           }
         </ul>
       } @else {
-        <ul class="features" [class.features--pair]="group.items.length > 1">
+        <ul class="grid-auto" style="--min: 340px">
           @for (item of group.items; track item.slug) {
-            <li><app-device-feature [item]="item" [compact]="group.items.length > 1" /></li>
+            <li><app-device-feature [item]="item" /></li>
           }
         </ul>
       }

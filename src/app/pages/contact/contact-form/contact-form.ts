@@ -42,7 +42,7 @@ export class ContactForm {
     company: ['', Validators.maxLength(120)],
     email: ['', [Validators.required, Validators.maxLength(120), emailValidator]],
     phone: ['', phoneValidator],
-    interest: ['nu-portable', Validators.required],
+    interest: ['nu-standard', Validators.required],
     message: ['', [Validators.required, Validators.minLength(10), Validators.maxLength(2000)]],
     consent: [false, Validators.requiredTrue],
   });

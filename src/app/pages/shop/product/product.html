@@ -44,21 +44,38 @@
           <p class="info__pack"><span>Pack</span> {{ item.pack }}</p>
         }
 
+        @if (item.versions?.length) {
+          <div class="versions">
+            <h2 class="versions__title">Available as</h2>
+            <ul class="versions__list">
+              @for (version of item.versions; track version.name) {
+                <li class="versions__row">
+                  <span class="versions__name">{{ version.name }}</span>
+                  <span class="versions__note">{{ version.note }}</span>
+                  @if (version.articleNo) {
+                    <span class="versions__no">Art. no. {{ version.articleNo }}</span>
+                  }
+                </li>
+              }
+            </ul>
+          </div>
+        }
+
         <div class="price">
           <div>
             <p class="price__amount">Price on request</p>
             <p class="price__note">Your quote in INR, for your city — usually within one working day.</p>
           </div>
           <div class="price__actions">
-            <button type="button" class="nu-btn-primary nu-btn-lg" (click)="requestQuote()">Request a quote</button>
+            <button type="button" class="nu-btn-primary" (click)="requestQuote()">Request a quote</button>
             @if (whatsapp(); as whatsapp) {
-              <a class="nu-btn-ghost nu-btn-lg" [href]="whatsapp" target="_blank" rel="noopener" [attr.aria-label]="'Ask about the ' + item.name + ' on WhatsApp'">
+              <a class="nu-btn-ghost" [href]="whatsapp" target="_blank" rel="noopener" [attr.aria-label]="'Ask about the ' + item.name + ' on WhatsApp'">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z" /></svg>
                 WhatsApp
               </a>
             }
             <a
-              class="nu-btn-ghost nu-btn-lg"
+              class="nu-btn-ghost"
               [href]="catalogue.href"
               [attr.download]="catalogue.fileName"
               type="application/pdf"
@@ -159,7 +176,7 @@
           <p class="nu-label">Product &amp; video</p>
           <h2 class="section-title" id="videos-title">See it in action</h2>
         </div>
-        <ul class="grid-auto" style="--min: 320px">
+        <ul class="grid-auto" style="--min: 280px">
           @for (video of videos(); track video!.id) {
             <li class="video">
               <app-video-player [videoId]="video!.id" [title]="video!.title" />
@@ -172,13 +189,31 @@
     </section>
   }
 
+  <!-- Add-ons: every consumable and spare that fits this device -->
+  @if (addons().length) {
+    <section class="section" [class.section--tint]="videos().length" aria-labelledby="addons-title">
+      <div class="page-container">
+        <div class="section-head">
+          <p class="nu-label">Add-ons</p>
+          <h2 class="section-title" id="addons-title">Consumables &amp; spares for this device</h2>
+          <p class="section-lead">Original SPÜLBOY® tabs, brush care and spare parts that fit the {{ item.name }}. Ask for them with your quote.</p>
+        </div>
+        <ul class="grid-auto" style="--min: 240px">
+          @for (addon of addons(); track addon.slug) {
+            <li><app-product-card [item]="addon" /></li>
+          }
+        </ul>
+      </div>
+    </section>
+  }
+
   <!-- More from the line -->
   @if (related().length) {
-    <section class="section" [class.section--tint]="videos().length" aria-labelledby="related-title">
+    <section class="section" [class.section--tint]="!!videos().length !== !!addons().length" aria-labelledby="related-title">
       <div class="page-container">
         <div class="section-head">
           <p class="nu-label">{{ lineInfo()?.name }}</p>
-          <h2 class="section-title" id="related-title">You may also need</h2>
+          <h2 class="section-title" id="related-title">{{ item.kind === 'device' ? 'More from the ' + lineInfo()?.name : 'You may also need' }}</h2>
         </div>
         <ul class="grid-auto" style="--min: 240px">
           @for (other of related(); track other.slug) {

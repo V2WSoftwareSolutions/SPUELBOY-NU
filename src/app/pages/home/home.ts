@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
-import { CATALOG_ITEMS, CATALOG_LINES, itemPath } from '../../core/data/catalog.data';
+import { CATALOG_ITEMS, CATALOG_LINES, itemForDevice, itemPath } from '../../core/data/catalog.data';
 import { NU_CLEANING_STEPS, NU_PRODUCTS } from '../../core/data/nu-products.data';
 import { NuProductId } from '../../core/models/product.model';
 import { QuoteService } from '../../core/services/quote.service';
@@ -52,7 +52,7 @@ export class HomePage {
   /** The device on the 3D stage. */
   protected readonly stageId = signal<NuProductId>('nu-portable');
   protected readonly stage = computed(() => this.devices.find((device) => device.id === this.stageId()) ?? this.devices[0]);
-  protected readonly stageItem = computed(() => CATALOG_ITEMS.find((item) => item.device === this.stageId()));
+  protected readonly stageItem = computed(() => itemForDevice(this.stageId()));
   protected readonly stagePath = computed(() => {
     const item = this.stageItem();
     return item ? itemPath(item) : '/shop';

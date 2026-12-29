@@ -9,9 +9,9 @@ import { DeviceFeature } from '../../../shared/device-feature/device-feature';
 import { ProductCard } from '../../../shared/product-card/product-card';
 
 /**
- * One product line (NU® Line, Classic Line, Consumables & spares). The line
- * comes from the route's `data`. A device line lists its devices, then the
- * tabs and spares that fit them; Consumables & spares is split into the two.
+ * One product line (NU® Line, Classic Line, NU on Tour®, Consumables & spares).
+ * The line comes from the route's `data`. A device line lists its devices, then
+ * the tabs and spares that fit them; Consumables & spares is split into the two.
  */
 @Component({
   selector: 'app-line',
@@ -30,7 +30,7 @@ export class LinePage {
     const items = itemsInLine(this.line());
     if (this.line() !== 'consumables') {
       return [
-        { title: 'Devices', items, featured: true },
+        { title: this.info().itemsTitle ?? 'Devices', items, featured: true },
         { title: `Tabs & spares for the ${this.info().name}`, items: accessoriesFor(this.line()), featured: false },
       ];
     }

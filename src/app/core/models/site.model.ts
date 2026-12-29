@@ -28,7 +28,7 @@ export interface NavGroup {
 
 /* ----------------------------------------------------------------- catalogue */
 
-export type CatalogLineId = 'nu-line' | 'classic-line' | 'consumables';
+export type CatalogLineId = 'nu-line' | 'classic-line' | 'nu-on-tour' | 'consumables';
 
 export interface CatalogLine {
   id: CatalogLineId;
@@ -36,6 +36,8 @@ export interface CatalogLine {
   eyebrow: string;
   title: string;
   lead: string;
+  /** Heading over the line's own products on its page; "Devices" when unset. */
+  itemsTitle?: string;
   /** Short paragraph shown on the Shop overview card. */
   teaser: string;
   /** Picture for the overview card; null draws the line's icon instead. */
@@ -55,6 +57,15 @@ export interface GalleryImage {
   fit?: 'contain' | 'cover';
 }
 
+/** One way a product is sold, with the manufacturer's article number. */
+export interface CatalogVersion {
+  name: string;
+  /** One line on what sets this version apart. */
+  note: string;
+  /** Schäfer Produkte article number, e.g. "1700130". */
+  articleNo?: string;
+}
+
 /** Drawn on a product tile while no photograph has been supplied yet. */
 export type CatalogIcon = 'device' | 'tabs' | 'powder' | 'brush' | 'valve' | 'hose' | 'ring';
 
@@ -72,14 +83,22 @@ export interface CatalogItem {
   icon: CatalogIcon;
   /**
    * Devices with an interactive 3D model point at their `NU_PRODUCTS` entry,
-   * which also supplies the specification and the delivery contents.
+   * which also supplies the specification and the delivery contents unless the
+   * item sets its own.
    */
   device?: NuProductId;
-  /** Specification for items without a `device` entry. */
+  /**
+   * Specification and delivery contents. When set they win over the `device`
+   * entry's, so a product can keep a 3D model but describe itself.
+   */
   specGroups?: NuSpecGroup[];
   includedInBox?: string[];
+  /** The ways the product is sold, e.g. built-in or portable, with or without detergents. */
+  versions?: CatalogVersion[];
   /** For consumables and spares: the device line(s) they belong to. */
   fits?: CatalogLineId[];
+  /** For a spare made for certain devices only: their slugs, e.g. the Neptun T2000's glass protection ring. */
+  onlyFor?: string[];
   /** Pack size, e.g. "500 g can · 100 tabs". */
   pack?: string;
   /** YouTube ids of the matching how-to videos. */

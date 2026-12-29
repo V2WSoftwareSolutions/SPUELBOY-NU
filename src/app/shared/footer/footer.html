@@ -74,6 +74,9 @@
               @if (office.phone) {
                 <li><a [href]="'tel:' + office.phoneHref">{{ office.phone }}</a></li>
               }
+              @if (office.email) {
+                <li><a [href]="'mailto:' + office.email">{{ office.email }}</a></li>
+              }
               @if (office.website) {
                 <li><a [href]="office.websiteHref" target="_blank" rel="noopener">{{ office.website }}</a></li>
               }

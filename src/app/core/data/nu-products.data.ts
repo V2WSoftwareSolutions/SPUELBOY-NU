@@ -170,92 +170,6 @@ export const NU_PRODUCTS: NuProduct[] = [
     },
   },
   {
-    id: 'nu-built-in',
-    slug: 'nu-built-in',
-    name: 'SPÜLBOY NU® BUILT-IN',
-    eyebrow: 'The NU® generation',
-    tagline: 'Less space? One sink only? NU® builds straight in.',
-    summary:
-      'Create a cut-out with the help of our template and hang in the NU®. The same hygienic cleaning performance, flush with your counter.',
-    highlights: [
-      'Drops into an existing counter or sink run',
-      'Cut-out template supplied — no custom fabrication needed',
-      'Flush, sealed rim with no corners, edges or indentations',
-      'Frees the second sink for service while glasses are washed',
-      'Same brush set and consumables as the NU® PORTABLE',
-    ],
-    includedInBox: [
-      'NU® BUILT-IN device with Sanitized® brush set',
-      'Cut-out template for the counter',
-      'Fine sieve and hybrid back-flow preventer',
-      'Original SPÜLBOY® glass washing tabs (starter bundle)',
-    ],
-    specGroups: [
-      ...sharedSpecs(),
-      {
-        title: 'Installation',
-        items: [
-          { label: 'Mounting', value: 'Hangs into a counter cut-out made with the supplied template' },
-          {
-            label: 'Counter cut-out (W × D)',
-            value: 'approx. 379 × 250 mm',
-            note: 'Body 369 × 240 mm plus fitting clearance — always cut with the supplied template.',
-          },
-          {
-            label: 'Rim on the worktop (W × D)',
-            value: '397 × 270 mm',
-            note: 'The sealed top cover overlaps the cut-out on every side.',
-          },
-          { label: 'Required depth below counter', value: 'at least 293 mm' },
-          { label: 'Drainage', value: 'Connects to the existing sink drainage' },
-          { label: 'Custom fabrication', value: 'Custom-made built-in versions available on request' },
-        ],
-      },
-    ],
-    pricing: {
-      currency: 'EUR',
-      // DATA TODO — set the net list price to switch off the "price on request" treatment.
-      amount: null,
-      unit: 'per device, net',
-      note: 'Built-in versions are custom made; the quote includes the cut-out template and the fitting notes.',
-      quoteOnly: true,
-    },
-    viewer: {
-      variant: 'built-in',
-      // Drop a CAD export at `public/models/nu-built-in.glb` and point this at it.
-      modelUrl: null,
-      posterUrl: null,
-      // The worktop sits at y = 0.34; the device deck rises to y = 0.38.
-      cameraTargetY: 0.26,
-      hotspots: [
-        {
-          id: 'rim',
-          label: 'Flush counter rim',
-          description: 'The sealed rim sits on the worktop — no corners, edges or indentations to trap soil.',
-          position: [0.2, 0.355, 0.11],
-        },
-        {
-          id: 'cutout',
-          label: 'Template cut-out',
-          description: 'Create the opening with our template, then simply hang in the NU®.',
-          position: [-0.27, 0.348, 0.17],
-        },
-        {
-          id: 'brushes',
-          label: 'Sanitized® brush set',
-          description: 'The same brush generation as the portable device — change periodically for best hygiene.',
-          position: [0.094, 0.393, 0],
-        },
-        {
-          id: 'rinser',
-          label: 'Telescope rinser',
-          description: 'Clear-rinsing from the in- and outside for 2–3 seconds, then draining over the pot.',
-          position: [-0.093, 0.376, 0],
-        },
-      ],
-    },
-  },
-  {
     id: 'neptun-t2000',
     slug: 'neptun-t2000',
     name: 'Neptun T2000',
@@ -317,8 +231,8 @@ export const NU_PRODUCTS: NuProduct[] = [
           },
           { label: 'Connection', value: 'CLASSIC standard hose with easy clix® and angle connection easy clix®' },
           { label: 'Origin', value: '100% made in Germany' },
-          { label: 'Weight', value: ON_REQUEST, note: 'DATA TODO' },
-          { label: 'Article number', value: ON_REQUEST, note: 'DATA TODO' },
+          { label: 'Weight', value: '1.8 kg' },
+          { label: 'Article number', value: '1670' },
         ],
       },
       {
@@ -523,8 +437,9 @@ export const NU_OFFICES: NuOffice[] = [
     phone: NU_COMPANY.phone,
     phoneHref: NU_COMPANY.phoneHref,
     email: NU_COMPANY.email,
-    website: NU_COMPANY.website,
-    websiteHref: NU_COMPANY.websiteHref,
+    // The headquarters' international site (www.spulboy.com redirects here).
+    website: 'spuelboy-international.com',
+    websiteHref: 'https://spuelboy-international.com',
   },
 ];
 

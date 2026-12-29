@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, effect, inject, input, si
 import { Meta, Title } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
 
-import { CATALOG_ITEMS, accessoriesFor, catalogLine, findItem, itemPath } from '../../../core/data/catalog.data';
+import { CATALOG_ITEMS, addonsFor, catalogLine, findItem, itemPath } from '../../../core/data/catalog.data';
 import { productEnquiry, whatsappLink } from '../../../core/data/whatsapp';
 import { VIDEOS } from '../../../core/data/info.data';
 import { NU_CATALOGUE, NU_PRODUCTS } from '../../../core/data/nu-products.data';
@@ -19,9 +19,10 @@ type PanelId = 'specs' | 'included';
 
 /**
  * One product: the real pictures (with the 3D view as the last thumbnail),
- * the copy and highlights, the quote button, the catalogue download,
- * the specification and delivery contents, its how-to videos and the rest of
- * its line. The line and slug come from the URL as inputs.
+ * the copy, highlights and versions, the quote button, the catalogue download,
+ * the specification and delivery contents, its how-to videos, its add-ons
+ * (the consumables and spares that fit it) and the rest of its line. The line
+ * and slug come from the URL as inputs.
  */
 @Component({
   selector: 'app-product',
@@ -62,23 +63,25 @@ export class ProductPage {
     return id ? (NU_PRODUCTS.find((product) => product.id === id) ?? null) : null;
   });
 
-  protected readonly specGroups = computed(() => this.device()?.specGroups ?? this.item()?.specGroups ?? []);
-  protected readonly included = computed(() => this.device()?.includedInBox ?? this.item()?.includedInBox ?? []);
+  protected readonly specGroups = computed(() => this.item()?.specGroups ?? this.device()?.specGroups ?? []);
+  protected readonly included = computed(() => this.item()?.includedInBox ?? this.device()?.includedInBox ?? []);
 
   protected readonly videos = computed(() => {
     const ids = this.item()?.videos ?? [];
     return ids.map((id) => VIDEOS.find((video) => video.id === id)).filter((video) => !!video);
   });
 
+  /** A device's add-ons: every consumable and spare that fits it, each linking to its own page. */
+  protected readonly addons = computed(() => {
+    const item = this.item();
+    return item?.kind === 'device' ? addonsFor(item) : [];
+  });
+
+  /** The rest of the line: the other devices for a device, the other parts for a consumable or spare. */
   protected readonly related = computed(() => {
     const item = this.item();
     if (!item) return [];
-    // A device suggests the other devices of its line, then the tabs and spares for it.
-    const pool =
-      item.kind === 'device'
-        ? [...CATALOG_ITEMS.filter((other) => other.line === item.line), ...accessoriesFor(item.line)]
-        : CATALOG_ITEMS.filter((other) => other.line === item.line);
-    return pool.filter((other) => other.slug !== item.slug).slice(0, 4);
+    return CATALOG_ITEMS.filter((other) => other.line === item.line && other.slug !== item.slug).slice(0, 4);
   });
 
   protected readonly openPanel = signal<PanelId | null>('specs');

@@ -18,8 +18,9 @@ export const NAVIGATION: NavGroup[] = [
     label: 'Shop',
     path: '/shop',
     children: [
-      { label: 'NU® Line', path: '/shop/nu-line', hint: 'NU® PORTABLE and NU® BUILT-IN' },
-      { label: 'Classic Line', path: '/shop/classic-line', hint: 'Neptun T2000 — the in-sink classic' },
+      { label: 'NU® Line', path: '/shop/nu-line', hint: 'NU® standard, NU® water+ and NU® pro Iceblue' },
+      { label: 'Classic Line', path: '/shop/classic-line', hint: 'Neptun T2000 and Twin-Go T portable' },
+      { label: 'NU on Tour®', path: '/shop/nu-on-tour', hint: 'Counter and mobile counter' },
       { label: 'Consumables & spares', path: '/shop/consumables', hint: 'Tabs, sanitizer, brushes, valves, hoses' },
     ],
   },

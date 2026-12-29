@@ -19,12 +19,12 @@
     <p class="feature__tagline">{{ item().tagline }}</p>
     <p class="feature__summary">{{ item().summary }}</p>
     <ul class="check-list feature__list">
-      @for (highlight of item().highlights; track highlight) {
+      @for (highlight of highlights(); track highlight) {
         <li>{{ highlight }}</li>
       }
     </ul>
     <div class="feature__actions">
-      <a class="nu-btn-primary" [routerLink]="path()">View details, 3D &amp; photos</a>
+      <a class="nu-btn-primary" [routerLink]="path()">View details</a>
       <button type="button" class="nu-btn-ghost" (click)="requestQuote()">
         Request a quote<span class="sr-only"> for {{ item().name }}</span>
       </button>

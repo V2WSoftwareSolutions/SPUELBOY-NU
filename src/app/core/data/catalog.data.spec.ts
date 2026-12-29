@@ -3,7 +3,16 @@ import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
-import { CATALOG_ITEMS, CATALOG_LINES, accessoriesFor, itemPath, itemsInLine } from './catalog.data';
+import {
+  CATALOG_ITEMS,
+  CATALOG_LINES,
+  accessoriesFor,
+  addonsFor,
+  findItem,
+  itemForDevice,
+  itemPath,
+  itemsInLine,
+} from './catalog.data';
 import { VIDEOS } from './info.data';
 import { NAVIGATION } from './navigation.data';
 import { NU_PRODUCTS } from './nu-products.data';
@@ -16,15 +25,41 @@ describe('catalogue', () => {
     for (const slug of slugs) expect(slug).toMatch(/^[a-z0-9-]+$/);
   });
 
-  it('sells exactly the three devices: NU® PORTABLE, NU® BUILT-IN and Neptun T2000', () => {
-    expect(itemsInLine('nu-line').map((item) => item.slug)).toEqual(['nu-portable', 'nu-built-in']);
-    expect(itemsInLine('classic-line').map((item) => item.slug)).toEqual(['neptun-t2000']);
+  it('sells the spuelboy.de range: three NU® devices, two Classic devices, the NU on Tour® counter and mobile counter', () => {
+    expect(itemsInLine('nu-line').map((item) => item.slug)).toEqual(['nu-standard', 'nu-water-plus', 'nu-pro-iceblue']);
+    expect(itemsInLine('classic-line').map((item) => item.slug)).toEqual(['neptun-t2000', 'twin-go-t-portable']);
+    expect(itemsInLine('nu-on-tour').map((item) => item.slug)).toEqual(['performance-counter', 'pickup-table']);
   });
 
   it('assigns every consumable and spare to at least one device line', () => {
     for (const item of itemsInLine('consumables')) expect(item.fits?.length, item.slug).toBeGreaterThan(0);
     expect(accessoriesFor('nu-line').length).toBeGreaterThan(0);
     expect(accessoriesFor('classic-line').length).toBeGreaterThan(0);
+    expect(accessoriesFor('nu-on-tour').length).toBeGreaterThan(0);
+  });
+
+  it('gives every device add-ons, and keeps a part made for one device off the others', () => {
+    for (const device of CATALOG_ITEMS.filter((item) => item.kind === 'device')) {
+      expect(addonsFor(device).length, device.slug).toBeGreaterThan(0);
+      for (const addon of addonsFor(device)) expect(addon.kind, addon.slug).not.toBe('device');
+    }
+    const slugsFor = (slug: string) => addonsFor(findItem(slug)!).map((item) => item.slug);
+    expect(slugsFor('neptun-t2000')).toContain('glass-protection-ring');
+    expect(slugsFor('neptun-t2000')).not.toContain('glass-protection-ring-twin-go');
+    expect(slugsFor('twin-go-t-portable')).toContain('glass-protection-ring-twin-go');
+    expect(slugsFor('twin-go-t-portable')).not.toContain('glass-protection-ring');
+    for (const item of CATALOG_ITEMS) {
+      for (const slug of item.onlyFor ?? []) expect(findItem(slug)?.kind, `${item.slug}: ${slug}`).toBe('device');
+    }
+  });
+
+  it('sells each NU® device only as "portable, incl. detergents", with its article number', () => {
+    for (const device of itemsInLine('nu-line')) {
+      expect(device.versions?.map((version) => version.name), device.slug).toEqual([
+        expect.stringMatching(/ portable, incl\. detergents$/),
+      ]);
+      for (const version of device.versions ?? []) expect(version.articleNo).toMatch(/^\d+$/);
+    }
   });
 
   it('puts at least one item in every line', () => {
@@ -32,9 +67,9 @@ describe('catalogue', () => {
   });
 
   it('links each 3D device to an existing NU_PRODUCTS entry, and every 3D product is listed', () => {
-    const linked = CATALOG_ITEMS.filter((item) => item.device).map((item) => item.device);
+    const linked = CATALOG_ITEMS.flatMap((item) => (item.device ? [item.device] : []));
     for (const id of linked) expect(NU_PRODUCTS.some((product) => product.id === id)).toBe(true);
-    for (const product of NU_PRODUCTS) expect(linked).toContain(product.id);
+    for (const product of NU_PRODUCTS) expect(itemForDevice(product.id), product.id).toBeDefined();
   });
 
   it('only points at pictures that exist in public/', () => {

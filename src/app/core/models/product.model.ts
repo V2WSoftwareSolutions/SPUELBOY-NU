@@ -1,14 +1,14 @@
 /**
  * Domain types for the SPÜLBOY NU® landing page.
  *
- * The page renders three products — the two NU® devices (PORTABLE and
- * BUILT-IN) and the CLASSIC & ECO Line Neptun T2000. Everything a business
+ * Two products have an interactive 3D model — the NU® (shown portable) and the
+ * CLASSIC & ECO Line Neptun T2000. Everything a business
  * user is expected to edit — copy, specifications and pricing — lives
  * in `core/data/nu-products.data.ts` and is typed by the interfaces below, so
  * the UI never has to be touched for a content change.
  */
 
-export type NuProductId = 'nu-portable' | 'nu-built-in' | 'neptun-t2000';
+export type NuProductId = 'nu-portable' | 'neptun-t2000';
 
 /**
  * Which procedural/GLTF body the 3D viewer builds for a product: one of the
