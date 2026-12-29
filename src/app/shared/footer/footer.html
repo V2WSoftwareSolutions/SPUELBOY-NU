@@ -48,6 +48,9 @@
             {{ office.badge }}
           </p>
           <p class="office__name">{{ office.name }}</p>
+          @if (office.contactPerson) {
+            <p class="office__person">{{ office.contactPerson }}</p>
+          }
           <p class="office__lines">{{ office.lines.join(' ') }}</p>
           <ul class="office__links">
             @if (office.links?.length) {

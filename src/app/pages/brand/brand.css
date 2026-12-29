@@ -354,8 +354,33 @@
 .person__links {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 0.4rem 1.25rem;
   margin-top: 0.85rem;
+}
+
+/* LinkedIn as its logo: the brand blue square with the white "in". */
+.person__linkedin {
+  display: inline-flex;
+  border-radius: 4px;
+  line-height: 0;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.person__linkedin svg {
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: #0a66c2;
+}
+
+.person__linkedin:hover {
+  opacity: 0.85;
+  transform: translateY(-1px);
+}
+
+.person__linkedin:focus-visible {
+  outline: 2px solid var(--color-nu-orange);
+  outline-offset: 3px;
 }
 
 .quote__text--long {

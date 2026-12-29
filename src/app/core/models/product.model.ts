@@ -115,6 +115,8 @@ export interface NuOffice {
   name: string;
   /** Address lines, one per line. */
   lines: string[];
+  /** The person to ask for, shown under the address, e.g. "Kailash Kattalay, Country Head". */
+  contactPerson?: string;
   phone?: string;
   phoneHref?: string;
   email?: string;

@@ -124,6 +124,13 @@
   line-height: 1.6;
 }
 
+.office__person {
+  margin-top: 0.15rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #e4e8ec;
+}
+
 .office__links {
   display: flex;
   flex-wrap: wrap;

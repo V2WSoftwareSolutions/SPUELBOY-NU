@@ -415,13 +415,14 @@ export const NU_OFFICES: NuOffice[] = [
     countryName: 'India',
     name: 'Chef Tree Enterprises P. Ltd',
     lines: ['#7, 1st Cross, 2nd Main,', 'Ganga Nagar,', 'Bengaluru 560 032,', 'Karnataka, India.'],
+    contactPerson: 'Kailash Kattalay, Country Head',
     phone: '+91 99668 79792',
     phoneHref: '+919966879792',
     email: 'hello@manualglasswasher.in',
-    // Under the address in the footer: WhatsApp (opens with a general enquiry typed in), and the e-mail.
+    // Under the address in the footer: WhatsApp (opens with a general enquiry typed in) and the Country Head's e-mail.
     links: [
       { kind: 'whatsapp', label: WHATSAPP.display, href: whatsappLink(generalEnquiry()) },
-      { kind: 'email', label: 'hello@manualglasswasher.in', href: 'mailto:hello@manualglasswasher.in' },
+      { kind: 'email', label: 'kailash@spulboy.in', href: 'mailto:kailash@spulboy.in' },
     ],
     website: 'www.spulboy.in',
     websiteHref: 'https://www.spulboy.in',

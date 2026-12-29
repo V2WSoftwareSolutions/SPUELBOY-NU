@@ -132,6 +132,7 @@ export interface Person {
   /** Ways to reach this person, shown under the bio. */
   phone?: string;
   phoneHref?: string;
+  email?: string;
   /** Public LinkedIn profile. */
   linkedin?: string;
 }
