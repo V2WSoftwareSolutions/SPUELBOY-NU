@@ -28,7 +28,7 @@ Every page is prerendered at build time, including one page per catalogue item.
 Every product card and product page has a **Request a quote** button; the header has one too
 (it opens the same form with a product picker). The form is one site-wide dialog
 ([`shared/quote-dialog/`](src/app/shared/quote-dialog/)): the product is filled in, the visitor adds
-quantity, name, company, city, phone, e-mail and a message, and confirms the privacy consent.
+quantity, name, company, city, phone, e-mail and a message, and confirms the privacy consent..
 
 `POST /api/quote` in [`src/server.ts`](src/server.ts) re-validates the request with the rules in
 [`src/shared/quote-rules.ts`](src/shared/quote-rules.ts) (shared with the browser), e-mails the full
